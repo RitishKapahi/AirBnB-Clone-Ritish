@@ -13,13 +13,13 @@
 
 :root {
     /* Airbnb palette */
-    --airbnb-red: #FF385C;
-    --airbnb-red-dark: #E61E4D;
+    --airbnb-red: #6245A0;
+    --airbnb-red-dark: #503581;
     --airbnb-red-gradient: linear-gradient(
         to right,
-        #E61E4D 0%,
-        #E31C5F 50%,
-        #D70466 100%
+        #7353AE 0%,
+        #6245A0 50%,
+        #503581 100%
     );
 
     --text-dark: #222222;

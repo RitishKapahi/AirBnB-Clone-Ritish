@@ -58,7 +58,7 @@ module.exports.renderLoginForm = (req, res) => {
 module.exports.loginUser = (req, res) => {
     req.flash(
         "success",
-        "Welcome back to Roamvessa!"
+        "Welcome back to AirBnB Clone By Ritish Kapahi!"
     );
 
     const redirectUrl =

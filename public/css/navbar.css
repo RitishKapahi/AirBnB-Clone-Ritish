@@ -60,6 +60,28 @@
     text-decoration: none;
 }
 
+.brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-left: 0.75rem;
+    color: #176b63;
+    font-size: clamp(1.15rem, 2vw, 1.6rem);
+    font-weight: 800;
+    letter-spacing: -0.065em;
+    line-height: 1;
+}
+
+.brand-mark {
+    display: block;
+    width: clamp(32px, 3vw, 42px);
+    height: auto;
+}
+
+@media (max-width: 480px) {
+    .brand-lockup { margin-left: 0; gap: 0.4rem; }
+}
+
 .imgAirbnb {
     display: block;
 

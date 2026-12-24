@@ -13,20 +13,20 @@
 
 :root {
     /* Airbnb palette */
-    --airbnb-red: #FF385C;
-    --airbnb-red-dark: #E61E4D;
+    --airbnb-red: #176B63;
+    --airbnb-red-dark: #10534D;
     --airbnb-red-gradient: linear-gradient(
         to right,
-        #E61E4D 0%,
-        #E31C5F 50%,
-        #D70466 100%
+        #176B63 0%,
+        #14635C 50%,
+        #104F49 100%
     );
 
-    --text-dark: #222222;
-    --text-light: #717171;
-    --border-light: #DDDDDD;
+    --text-dark: #203332;
+    --text-light: #536866;
+    --border-light: #D6E1DE;
 
-    --bg-primary: #FFFFFF;
+    --bg-primary: #FCFBF7;
     --bg-disabled: #F2F2F2;
     --bg-hover: #F7F7F7;
     --bg-secondary: #F7F7F7;
@@ -958,4 +958,53 @@ img#imagePreview,
 
 .needs-validation .valid-feedback {
     display: none !important;
+}
+
+/* Discovery masthead: compact enough to keep the first stays in view. */
+.discovery-intro {
+    padding: clamp(1.5rem, 3vw, 3rem) 0 1.25rem;
+    border-bottom: 1px solid var(--border-light);
+    margin-bottom: 0.5rem;
+}
+
+.discovery-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #176b63;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+}
+
+.discovery-eyebrow span {
+    width: 1.5rem;
+    height: 3px;
+    border-radius: 4px;
+    background: #c58b4b;
+}
+
+.discovery-intro h1 {
+    margin: 0.6rem 0 0.35rem;
+    color: var(--text-dark);
+    font-size: clamp(1.75rem, 3.4vw, 3.3rem);
+    font-weight: 750;
+    letter-spacing: -0.055em;
+    line-height: 1.12;
+}
+
+.discovery-intro p {
+    margin: 0;
+    color: var(--text-light);
+    font-size: clamp(0.9rem, 1.3vw, 1.1rem);
+}
+
+.listing-card .card-img {
+    border-radius: 18px;
+    box-shadow: 0 2px 10px rgba(32, 51, 50, 0.1);
+}
+
+.listing-card-title {
+    color: var(--text-dark);
+    letter-spacing: -0.025em;
 }

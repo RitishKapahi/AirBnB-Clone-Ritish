@@ -1,16 +1,20 @@
 <% layout("layouts/boilerplate") %>
 
 <link rel="stylesheet" href="/css/form.css">
+<link rel="stylesheet" href="/css/workspace.css">
 
-<div class="container py-4">
-    <div class="row justify-content-center">
-        <div class="col-12 col-lg-9 col-xl-8">
+<div class="container py-4 listing-workspace">
+    <div class="workspace-listing-grid">
+        <div class="workspace-listing-main">
 
-            <div class="mb-4">
-                <h2 class="fw-semibold">Create a new listing</h2>
+            <div class="workspace-heading mb-4">
+                <div>
+                <p class="workspace-kicker"><i class="fa-solid fa-house" aria-hidden="true"></i> Hosting workspace</p>
+                <h1>Create a new listing</h1>
                 <p class="text-muted mb-0">
                     Share your place with guests by adding its details below.
                 </p>
+                </div>
             </div>
 
             <form
@@ -21,6 +25,8 @@
                 novalidate
             >
 
+                <section id="listing-basics" class="workspace-form-section">
+                <div class="workspace-section-heading"><span>01</span><div><h2>Place basics</h2><p>Introduce your place and tell guests where to find it.</p></div></div>
                 <div class="mb-3">
                     <label for="listing-title" class="form-label">
                         Listing title
@@ -157,11 +163,15 @@
                     </select>
                 </div>
 
-                <hr class="my-4">
+                </section>
+                <section id="listing-property" class="workspace-form-section">
+                <div class="workspace-section-heading"><span>02</span><div><h2>Property details</h2><p>Help guests understand the space and its features.</p></div></div>
 
                 <%- include("../includes/listing-details.ejs") %>
 
-                <hr class="my-4">
+                </section>
+                <section id="listing-photo" class="workspace-form-section">
+                <div class="workspace-section-heading"><span>03</span><div><h2>Cover photo</h2><p>Add the image guests will see first.</p></div></div>
 
                 <div class="mb-4">
                     <label for="listingImage" class="form-label">
@@ -196,7 +206,8 @@
                     </div>
                 </div>
 
-                <div class="d-flex flex-wrap gap-2 mt-4">
+                </section>
+                <div class="workspace-form-actions d-flex flex-wrap gap-2 mt-4">
                     <button type="submit" class="btn btn-dark">
                         Create listing
                     </button>
@@ -208,6 +219,17 @@
 
             </form>
         </div>
+        <aside class="workspace-guide" aria-label="Listing form guide">
+            <p class="workspace-kicker"><i class="fa-regular fa-compass" aria-hidden="true"></i> On this page</p>
+            <h2>Listing guide</h2>
+            <p>Complete each section before publishing your stay.</p>
+            <nav aria-label="Listing sections">
+                <a href="#listing-basics"><span>01</span> Place basics <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+                <a href="#listing-property"><span>02</span> Property details <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+                <a href="#listing-photo"><span>03</span> Cover photo <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+            </nav>
+            <div class="workspace-guide-tip"><i class="fa-regular fa-lightbulb" aria-hidden="true"></i><span>Clear descriptions and a bright cover photo help guests picture their stay.</span></div>
+        </aside>
     </div>
 </div>
 

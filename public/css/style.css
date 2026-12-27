@@ -643,22 +643,22 @@ body::-webkit-scrollbar-thumb:hover,
 @media (max-width: 769px) {
     .index-res {
         display: flex !important;
-        align-items: center;
-        justify-content: center;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
         min-width: 0;
     }
 
     .index-res-img {
         width: 100%;
-        max-width: 320px;
-        margin-right: auto;
-        margin-left: auto;
+        max-width: 100%;
+        margin: 0;
     }
 }
 
 @media (max-width: 355px) {
     .index-res-img {
-        max-width: 290px;
+        max-width: 100%;
     }
 
     .card-text {

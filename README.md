@@ -1,4 +1,4 @@
-# AirBnB Clone By Ritish Kapahi
+# Nivasya
 
 A full-stack, Airbnb-inspired property rental web application built with Node.js, Express, MongoDB, and EJS. Users can browse and search property listings, create their own listings with photos and map locations, leave reviews, and manage their account through a personal dashboard.
 

@@ -1,0 +1,751 @@
+/*
+ * Nivasya design system
+ * ---------------------------------------------------------------------------
+ * This stylesheet is intentionally loaded last. The project has accumulated
+ * page-level styles over time; these rules provide one stable visual contract
+ * across the application while preserving existing hooks and behavior.
+ */
+
+:root {
+    --nv-ink: #211b2d;
+    --nv-ink-soft: #40384d;
+    --nv-muted: #756b7f;
+    --nv-brand: #6245a0;
+    --nv-brand-dark: #4d347f;
+    --nv-brand-soft: #f0ebf8;
+    --nv-gold: #c58b4b;
+    --nv-gold-soft: #fbf1e4;
+    --nv-bg: #faf9fb;
+    --nv-surface: #ffffff;
+    --nv-line: #e8e2ee;
+    --nv-danger: #b33d55;
+    --nv-success: #18775c;
+    --nv-radius-sm: 10px;
+    --nv-radius-md: 16px;
+    --nv-radius-lg: 22px;
+    --nv-radius-xl: 28px;
+    --nv-shadow-sm: 0 4px 14px rgba(47, 33, 68, .06);
+    --nv-shadow-md: 0 12px 34px rgba(47, 33, 68, .10);
+    --nv-content: 1440px;
+    --nv-gutter: clamp(1rem, 3vw, 2.5rem);
+}
+
+/* ---------- foundation ---------- */
+
+body.nivasya-app {
+    min-width: 320px;
+    color: var(--nv-ink);
+    background:
+        radial-gradient(circle at 0% 0%, rgba(232, 221, 249, .72), transparent 34rem),
+        radial-gradient(circle at 100% 30%, rgba(250, 236, 219, .60), transparent 32rem),
+        var(--nv-bg);
+}
+
+body.nivasya-app .pageblur {
+    min-height: 100vh;
+    background: transparent;
+}
+
+body.nivasya-app .pageblur > .container {
+    width: min(100% - 2 * var(--nv-gutter), var(--nv-content));
+    max-width: var(--nv-content);
+    min-height: 68vh;
+    margin-inline: auto;
+    padding-inline: 0;
+    background: transparent;
+}
+
+body.nivasya-app a {
+    color: inherit;
+    text-underline-offset: 3px;
+}
+
+body.nivasya-app .btn,
+body.nivasya-app .form-control,
+body.nivasya-app .form-select {
+    border-radius: var(--nv-radius-sm);
+}
+
+body.nivasya-app :focus-visible {
+    outline: 3px solid rgba(98, 69, 160, .28);
+    outline-offset: 3px;
+}
+
+body.nivasya-app .container,
+body.nivasya-app .container-fluid {
+    --bs-gutter-x: 0;
+}
+
+body.nivasya-app .row {
+    --bs-gutter-x: 1.25rem;
+    --bs-gutter-y: 1.25rem;
+}
+
+body.nivasya-app .text-muted { color: var(--nv-muted) !important; }
+body.nivasya-app hr { border-color: var(--nv-line); opacity: 1; }
+
+/* ---------- navigation ---------- */
+
+body.nivasya-app #nav-main {
+    height: 76px;
+    background: rgba(255, 255, 255, .88);
+    border-bottom: 1px solid rgba(232, 226, 238, .92);
+    box-shadow: 0 4px 18px rgba(47, 33, 68, .05);
+    backdrop-filter: blur(18px);
+}
+
+body.nivasya-app #nav-main-bar {
+    height: 76px;
+    width: min(100% - 2 * var(--nv-gutter), var(--nv-content));
+    margin-inline: auto;
+}
+
+body.nivasya-app .nav-box { height: 76px; }
+body.nivasya-app .nav-icon,
+body.nivasya-app .nav-user { margin: 0; }
+body.nivasya-app .nav-search { position: absolute; left: 50%; transform: translateX(-50%); }
+body.nivasya-app #nav-search-hide .nav-search { position: static; transform: none; }
+body.nivasya-app .user-fnx { right: 0; top: calc(100% - .2rem); }
+
+body.nivasya-app .nivasya-brand {
+    gap: .6rem;
+    margin-left: 0;
+    color: var(--nv-brand);
+    font-size: clamp(1.15rem, 2vw, 1.5rem);
+    font-weight: 800;
+    letter-spacing: -.065em;
+}
+
+body.nivasya-app .nivasya-brand img {
+    width: 38px;
+    filter: drop-shadow(0 4px 8px rgba(98, 69, 160, .16));
+}
+
+body.nivasya-app .nav-search {
+    border-color: var(--nv-line);
+    background: rgba(255, 255, 255, .9);
+    box-shadow: var(--nv-shadow-sm);
+}
+
+body.nivasya-app .nav-search:focus-within {
+    border-color: var(--nv-brand);
+    box-shadow: 0 0 0 4px rgba(98, 69, 160, .11);
+}
+
+body.nivasya-app .nav-search button {
+    color: #fff;
+    background: var(--nv-brand);
+    border: 0;
+    transition: transform .2s ease, background .2s ease;
+}
+
+body.nivasya-app .nav-search button:hover {
+    background: var(--nv-brand-dark);
+    transform: scale(1.04);
+}
+
+body.nivasya-app .nav-user {
+    border-color: var(--nv-line);
+    box-shadow: var(--nv-shadow-sm);
+}
+
+body.nivasya-app .user-fnx {
+    border: 1px solid var(--nv-line);
+    border-radius: var(--nv-radius-md);
+    box-shadow: var(--nv-shadow-md);
+}
+
+body.nivasya-app .user-fnx a,
+body.nivasya-app .user-fnx button {
+    color: var(--nv-ink-soft);
+}
+
+body.nivasya-app .user-fnx a:hover,
+body.nivasya-app .user-fnx button:hover {
+    color: var(--nv-brand);
+    background: var(--nv-brand-soft);
+}
+
+/* ---------- flash and global states ---------- */
+
+body.nivasya-app .flash-stack {
+    position: fixed;
+    z-index: 1000;
+    top: 92px;
+    left: 50%;
+    display: grid;
+    gap: .65rem;
+    width: min(calc(100% - 2rem), 36rem);
+    margin: 0;
+    transform: translateX(-50%);
+}
+
+body.nivasya-app .flash-message {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    margin: 0;
+    padding: .8rem 1rem;
+    border: 1px solid var(--nv-line);
+    border-radius: 14px;
+    box-shadow: var(--nv-shadow-md);
+    backdrop-filter: blur(14px);
+}
+
+body.nivasya-app .flash-success { color: #155c48; background: rgba(232, 248, 240, .94); }
+body.nivasya-app .flash-error { color: #8a3044; background: rgba(255, 239, 242, .95); }
+body.nivasya-app .flash-message .btn-close { margin-left: auto; }
+
+/* ---------- browse page ---------- */
+
+body.nivasya-app .filters-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: .65rem;
+    width: 100%;
+    margin: 1.25rem 0 1.5rem;
+    padding: .35rem .55rem;
+    background: rgba(255, 255, 255, .78);
+    border: 1px solid var(--nv-line);
+    border-radius: var(--nv-radius-md);
+    box-shadow: var(--nv-shadow-sm);
+    backdrop-filter: blur(14px);
+}
+
+body.nivasya-app #filters {
+    height: 72px;
+    min-width: 0;
+    padding-inline: .15rem;
+}
+
+body.nivasya-app .category-rail {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: .25rem;
+}
+body.nivasya-app .category-rail .category-arrow { position: static; z-index: auto; }
+body.nivasya-app .category-rail #filters { flex: 1 1 0; }
+body.nivasya-app .category-rail #filters > a { margin: 0 .55rem; }
+
+body.nivasya-app #filters > a { margin: 0 .6rem; }
+
+body.nivasya-app .filter {
+    min-width: 62px;
+    margin-top: .3rem;
+    opacity: .68;
+    border-bottom-width: 2px;
+}
+
+body.nivasya-app .filter > div { width: 2rem; height: 2rem; }
+body.nivasya-app .filter > div img { width: 1.65rem !important; height: 1.65rem !important; }
+
+body.nivasya-app .filter > p {
+    margin-top: .22rem;
+    color: var(--nv-ink-soft);
+    font-size: .69rem;
+    font-weight: 650;
+    line-height: 1.1;
+}
+
+body.nivasya-app .filter:hover,
+body.nivasya-app #filters > a.active .filter,
+body.nivasya-app #filters > a.selected .filter {
+    color: var(--nv-brand);
+    opacity: 1 !important;
+    border-bottom-color: var(--nv-brand) !important;
+}
+
+body.nivasya-app .category-arrow {
+    width: 2.15rem;
+    height: 2.15rem;
+    flex-basis: 2.15rem;
+    margin: 0 .2rem;
+    color: var(--nv-ink-soft);
+    background: rgba(255, 255, 255, .95);
+    border: 1px solid var(--nv-line);
+    border-radius: 12px;
+    box-shadow: var(--nv-shadow-sm);
+}
+
+body.nivasya-app .category-arrow:hover:not(:disabled) {
+    color: var(--nv-brand);
+    border-color: var(--nv-brand);
+    box-shadow: 0 5px 14px rgba(98, 69, 160, .14);
+    transform: translateY(-1px);
+}
+
+body.nivasya-app .tax-toggle {
+    height: 3rem;
+    color: var(--nv-ink-soft);
+    background: rgba(255, 255, 255, .94);
+    border-color: var(--nv-line);
+    border-radius: 13px;
+    box-shadow: none;
+}
+
+body.nivasya-app .tax-toggle:hover { border-color: var(--nv-brand); }
+body.nivasya-app .tax-toggle .form-check-input.tax-switch:checked { background-color: var(--nv-brand); border-color: var(--nv-brand); }
+body.nivasya-app .tax-filter-icon { width: 7.5rem; min-width: 7.5rem; }
+
+body.nivasya-app .listing-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.6rem 1.5rem;
+    margin: 0 !important;
+    padding: 0 0 2rem;
+}
+
+body.nivasya-app .listing-grid > .listing-link {
+    display: block;
+    width: auto !important;
+    min-width: 0;
+    padding: 0 !important;
+}
+
+body.nivasya-app :is(.listing-grid, .profile-box) .listing-card {
+    width: 100% !important;
+    height: auto;
+    padding: 0 !important;
+    overflow: visible;
+    background: transparent !important;
+    border: 0 !important;
+}
+
+body.nivasya-app .listing-card .card-img {
+    margin-bottom: .7rem;
+    aspect-ratio: 20 / 19;
+    overflow: hidden;
+    border-radius: 18px !important;
+    background: #eeeaf4;
+    box-shadow: 0 8px 22px rgba(47, 33, 68, .12) !important;
+}
+
+body.nivasya-app .listing-card .card-img-top { transition: transform .35s cubic-bezier(.2,.75,.25,1), filter .35s ease; }
+body.nivasya-app .listing-link:hover .listing-card .card-img-top { filter: saturate(1.06); transform: scale(1.035); }
+body.nivasya-app :is(.listing-grid, .profile-box) .listing-card .card-body { margin: 0 !important; padding: 0 !important; }
+body.nivasya-app .listing-card .listing-card-meta { padding: 0 .15rem; }
+body.nivasya-app .listing-card-heading { gap: .5rem; }
+body.nivasya-app .listing-card-title {
+    color: var(--nv-ink);
+    font-size: .98rem;
+    font-weight: 750;
+    letter-spacing: -.018em;
+}
+body.nivasya-app .listing-card-location,
+body.nivasya-app .listing-card-stay { color: var(--nv-muted); font-size: .84rem; }
+body.nivasya-app .listing-card-price { margin-top: .45rem !important; color: var(--nv-ink); font-size: .9rem; }
+body.nivasya-app .listing-card-rating { color: var(--nv-brand); font-weight: 750; }
+
+body.nivasya-app .listing-card button.heart {
+    position: absolute;
+    top: .8rem;
+    right: .8rem;
+    z-index: 5;
+    display: grid;
+    width: 2.45rem;
+    height: 2.45rem;
+    place-items: center;
+    padding: 0;
+    color: var(--nv-ink);
+    background: rgba(255, 255, 255, .88);
+    border: 1px solid rgba(255, 255, 255, .85);
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(47, 33, 68, .18);
+    backdrop-filter: blur(10px);
+    opacity: 1;
+    filter: none;
+    transition: transform .2s ease, color .2s ease, background .2s ease;
+}
+body.nivasya-app .listing-card button.heart:hover { color: var(--nv-brand); background: #fff; transform: translateY(-2px); }
+body.nivasya-app .listing-card button.heart-r { color: #fff; background: var(--nv-brand); border-color: var(--nv-brand); }
+body.nivasya-app .listing-card button.heart-r:hover { color: #fff; background: var(--nv-brand-dark); }
+
+body.nivasya-app .listing-pagination {
+    display: flex;
+    justify-content: center;
+    gap: .45rem;
+    margin: 1rem 0 3rem;
+}
+body.nivasya-app .listing-pagination .listing-page-number,
+body.nivasya-app .listing-pagination .listing-page-ellipsis,
+body.nivasya-app .listing-pagination .listing-page-control {
+    display: grid;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    padding: 0 .7rem;
+    color: var(--nv-ink-soft);
+    background: var(--nv-surface);
+    border: 1px solid var(--nv-line);
+    border-radius: 11px;
+    text-decoration: none;
+}
+body.nivasya-app .listing-pagination .listing-page-control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    white-space: nowrap;
+}
+body.nivasya-app .listing-page-control span,
+body.nivasya-app .listing-page-numbers { display: inline; }
+body.nivasya-app .listing-page-numbers {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+}
+body.nivasya-app .listing-pagination .is-current,
+body.nivasya-app .listing-pagination a:hover { color: #fff; background: var(--nv-brand); border-color: var(--nv-brand); }
+body.nivasya-app .listing-pagination .is-disabled {
+    color: var(--nv-muted);
+    background: transparent;
+    opacity: .6;
+}
+
+/* ---------- filters dialog ---------- */
+
+body.nivasya-app .showfilter {
+    padding: 1rem;
+    background: rgba(26, 20, 36, .42);
+    backdrop-filter: blur(10px);
+}
+body.nivasya-app.filter-dialog-open { overflow: hidden; }
+body.nivasya-app .showfilter .main {
+    max-width: 52rem;
+    height: min(90dvh, 52rem);
+    background: #fff;
+    border: 1px solid var(--nv-line);
+    border-radius: var(--nv-radius-xl);
+    box-shadow: 0 24px 70px rgba(35, 24, 52, .25);
+}
+body.nivasya-app .showfilter .main > header.nav.fixed-top {
+    flex-basis: 4.25rem;
+    height: 4.25rem;
+    min-height: 4.25rem;
+    padding: 0 4rem;
+    background: rgba(255, 255, 255, .96);
+    border-bottom: 1px solid var(--nv-line);
+    border-radius: var(--nv-radius-xl) var(--nv-radius-xl) 0 0;
+}
+body.nivasya-app .showfilter .main > header.nav.fixed-top h1 { font-size: 1.1rem; font-weight: 800; }
+body.nivasya-app .showfilter .main .close { width: 4.25rem; height: 4.25rem; border: 0; background: transparent; }
+body.nivasya-app .showfilter .main .close svg { width: 1rem; height: 1rem; padding: .65rem; box-sizing: content-box; border: 1px solid var(--nv-line); border-radius: 50%; }
+body.nivasya-app .showfilter .container-btn { padding: 1rem clamp(1rem, 4vw, 2rem) 6rem; }
+body.nivasya-app .showfilter .main .h-tag { margin-top: 1.5rem; padding-top: 1.5rem; color: var(--nv-ink); border-top-color: var(--nv-line); font-size: 1rem; font-weight: 800; }
+body.nivasya-app .showfilter .main .text,
+body.nivasya-app .showfilter .main .textbig { color: var(--nv-muted); }
+body.nivasya-app .showfilter .property-type,
+body.nivasya-app .showfilter .amenities,
+body.nivasya-app .showfilter .language,
+body.nivasya-app .showfilter .acc-features { gap: .65rem; }
+body.nivasya-app .showfilter .property-type [data-property-card],
+body.nivasya-app .showfilter .amenities > div,
+body.nivasya-app .showfilter .language > div,
+body.nivasya-app .showfilter .acc-features > div { padding: .8rem; background: #fff; border: 1px solid var(--nv-line); border-radius: 12px; }
+body.nivasya-app .showfilter .property-type [data-property-card].selected,
+body.nivasya-app .showfilter .property-type [data-property-card]:has(input:checked),
+body.nivasya-app .showfilter .amenities > div:has(input:checked),
+body.nivasya-app .showfilter .language > div:has(input:checked),
+body.nivasya-app .showfilter .acc-features > div:has(input:checked) { background: var(--nv-brand-soft); border-color: var(--nv-brand); }
+body.nivasya-app .showfilter .bottom-flt { display: flex; justify-content: space-between; gap: .75rem; width: 100%; padding: .8rem clamp(1rem, 4vw, 2rem); background: rgba(255,255,255,.96); border-top: 1px solid var(--nv-line); }
+body.nivasya-app .showfilter .bottom-flt .btn { min-height: 2.9rem; padding-inline: 1.15rem; border-radius: 12px; font-weight: 750; }
+body.nivasya-app .showfilter .bottom-flt .btn-dark { background: var(--nv-brand); border-color: var(--nv-brand); }
+body.nivasya-app .showfilter .bottom-flt .btn-dark:hover { background: var(--nv-brand-dark); border-color: var(--nv-brand-dark); }
+
+/* ---------- shared forms ---------- */
+
+body.nivasya-app .listing-form,
+body.nivasya-app .account-flow > .col-md-8,
+body.nivasya-app #account-set {
+    background: rgba(255, 255, 255, .94);
+    border: 1px solid var(--nv-line);
+    border-radius: var(--nv-radius-lg);
+    box-shadow: var(--nv-shadow-md);
+}
+
+body.nivasya-app .listing-form {
+    padding: clamp(1.25rem, 4vw, 2.75rem);
+}
+
+body.nivasya-app .listing-form .form-label,
+body.nivasya-app #account-set .form-label,
+body.nivasya-app .account-flow .form-label {
+    margin-bottom: .45rem;
+    color: var(--nv-ink-soft);
+    font-size: .82rem;
+    font-weight: 750;
+    letter-spacing: .01em;
+}
+
+body.nivasya-app .form-control,
+body.nivasya-app .form-select,
+body.nivasya-app .input-group-text {
+    min-height: 2.9rem;
+    color: var(--nv-ink);
+    background: #fff;
+    border-color: var(--nv-line) !important;
+}
+
+body.nivasya-app textarea.form-control { min-height: 8.5rem; resize: vertical; }
+
+body.nivasya-app .form-control:focus,
+body.nivasya-app .form-select:focus {
+    border-color: var(--nv-brand) !important;
+    box-shadow: 0 0 0 4px rgba(98, 69, 160, .12) !important;
+}
+
+body.nivasya-app .form-control::placeholder { color: #958ca0; opacity: 1; }
+body.nivasya-app .styleBtn,
+body.nivasya-app .listing-form button[type="submit"] {
+    min-height: 2.9rem;
+    padding: .65rem 1.2rem;
+    color: #fff;
+    background: linear-gradient(110deg, #7353ae, #503581);
+    border: 0;
+    border-radius: 12px;
+    box-shadow: 0 7px 16px rgba(98, 69, 160, .18);
+    font-weight: 750;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+body.nivasya-app .styleBtn:hover,
+body.nivasya-app .listing-form button[type="submit"]:hover { color: #fff; transform: translateY(-1px); box-shadow: 0 10px 22px rgba(98, 69, 160, .24); }
+
+body.nivasya-app #account-set-main {
+    min-height: 68vh;
+    padding: clamp(2rem, 6vw, 5rem) 0;
+    align-items: center;
+}
+body.nivasya-app #account-set {
+    position: relative;
+    width: min(100%, 35rem);
+    height: auto;
+    padding: clamp(1.5rem, 4vw, 2.8rem);
+    overflow: hidden;
+}
+body.nivasya-app #account-set::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--nv-brand), #a985d0, var(--nv-gold));
+}
+body.nivasya-app #account-set h2,
+body.nivasya-app .account-flow h2 { color: var(--nv-ink); font-weight: 800; letter-spacing: -.045em; }
+body.nivasya-app #account-set h4 { color: var(--nv-muted); font-size: 1rem; font-weight: 500; }
+body.nivasya-app #account-set h4 a { color: var(--nv-brand); }
+body.nivasya-app .password-toggle { border: 0; border-radius: 50%; }
+body.nivasya-app .account-flow { width: min(100%, 62rem); margin: 2rem auto !important; }
+body.nivasya-app .account-flow > .col-md-8 { padding: clamp(1.25rem, 4vw, 2.75rem); }
+body.nivasya-app .update-change { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr)); gap: .65rem; margin-bottom: 2rem; }
+body.nivasya-app .update-change > div {
+    position: relative;
+    display: block;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+}
+body.nivasya-app .update-change label { display: block; height: 100%; padding: .9rem .7rem; color: var(--nv-ink-soft); background: #faf8fc; border: 1px solid var(--nv-line); border-radius: 12px; text-align: center; font-weight: 700; cursor: pointer; }
+body.nivasya-app .update-change > div:has(input:focus-visible) label { outline: 3px solid rgba(98, 69, 160, .3); outline-offset: 2px; }
+body.nivasya-app .update-change input:checked + label,
+body.nivasya-app .update-change label:has(+ input:checked) { color: var(--nv-brand); border-color: var(--nv-brand); background: var(--nv-brand-soft); }
+
+/* ---------- listing detail ---------- */
+
+body.nivasya-app .show-main { display: block; margin: 2rem auto 4rem !important; }
+body.nivasya-app .show-body { width: min(100%, 68rem); margin-inline: auto; }
+body.nivasya-app .show-body > .col-8,
+body.nivasya-app .show-body > hr { width: 100%; margin-left: 0; }
+body.nivasya-app .show-body > .col-8:first-child h3 { margin: 0 0 .65rem !important; color: var(--nv-ink); font-size: clamp(1.6rem, 3vw, 2.35rem); font-weight: 800; letter-spacing: -.05em; }
+body.nivasya-app .show-listing-meta { display: flex; flex-wrap: wrap; gap: .65rem 1.2rem; margin: 0 0 1.25rem; color: var(--nv-muted); font-size: .9rem; }
+body.nivasya-app .show-listing-rating { color: var(--nv-brand); font-weight: 750; }
+body.nivasya-app .show-card { width: 100% !important; margin: 0 !important; overflow: hidden; background: var(--nv-surface); border: 1px solid var(--nv-line); border-radius: var(--nv-radius-lg); box-shadow: var(--nv-shadow-md); }
+body.nivasya-app .show-card-img { aspect-ratio: 16 / 9; margin: 0; border-radius: 0 !important; }
+body.nivasya-app .show-card .card-body {
+    padding: clamp(1.2rem, 3vw, 2rem) !important;
+    gap: .85rem 2rem;
+}
+body.nivasya-app .show-card .show-img { border-radius: 0 !important; }
+body.nivasya-app .show-card .card-body { margin: 0; }
+body.nivasya-app .show-card .card-text { color: var(--nv-muted); line-height: 1.75; }
+body.nivasya-app .show-card .card-text b { color: var(--nv-ink-soft); }
+body.nivasya-app .btns { width: 100%; margin: 1rem 0; }
+body.nivasya-app .btns-edit { display: flex; justify-content: flex-end; gap: .65rem; }
+body.nivasya-app .btns-edit .btn { width: auto !important; margin: 0 !important; }
+body.nivasya-app .review-main { margin: 0 !important; }
+body.nivasya-app .review-lg { flex: 1 1 18rem; max-width: 100%; background: var(--nv-surface); border: 1px solid var(--nv-line); border-radius: var(--nv-radius-md); box-shadow: var(--nv-shadow-sm); }
+body.nivasya-app .review-card { padding: 1.15rem; }
+
+/* ---------- profile and administration ---------- */
+
+body.nivasya-app .main-profiles,
+body.nivasya-app .admin-page { width: min(100%, 72rem); margin: 2rem auto 4rem !important; }
+body.nivasya-app .main-profile-detail { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1.5rem; align-items: center; padding: clamp(1.25rem, 3vw, 2rem); background: var(--nv-surface); border: 1px solid var(--nv-line); border-radius: var(--nv-radius-lg); box-shadow: var(--nv-shadow-md); }
+body.nivasya-app .profile-img img { border: 4px solid var(--nv-brand-soft); box-shadow: 0 4px 14px rgba(47, 33, 68, .12); }
+body.nivasya-app .profile-user h2 { color: var(--nv-ink); font-weight: 800; letter-spacing: -.04em; }
+body.nivasya-app .profile-user p { color: var(--nv-muted); }
+body.nivasya-app .choose-list { display: flex; gap: .5rem; margin: 1.5rem 0; padding: .4rem; background: rgba(255,255,255,.7); border: 1px solid var(--nv-line); border-radius: 14px; }
+body.nivasya-app .choose-list button { flex: 1; min-height: 2.65rem; color: var(--nv-muted); background: transparent; border: 0; font-weight: 700; }
+body.nivasya-app .choose-list button:hover,
+body.nivasya-app .choose-list button.active { color: var(--nv-brand); background: var(--nv-brand-soft); border-radius: 10px; }
+body.nivasya-app .choose-list div label { padding: .7rem 1.15rem; color: var(--nv-muted); border-radius: 10px; cursor: pointer; }
+body.nivasya-app .choose-list div:has(input:checked) label { color: var(--nv-brand); background: var(--nv-brand-soft); }
+body.nivasya-app .manage form button,
+body.nivasya-app .list-btn,
+body.nivasya-app .deleteAll { border-radius: 11px; box-shadow: none; }
+body.nivasya-app .manage .delete:hover,
+body.nivasya-app .list-delete:hover,
+body.nivasya-app .delete-list:hover { color: #fff; background: var(--nv-danger); border-color: var(--nv-danger); }
+body.nivasya-app .profile-box { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.35rem; margin: 0 !important; }
+body.nivasya-app .profile-box > .listing-link { width: auto; padding: 0; }
+body.nivasya-app .admin-heading { display: flex; justify-content: space-between; gap: 2rem; align-items: end; margin-bottom: 1.5rem; }
+body.nivasya-app .admin-eyebrow { color: var(--nv-brand); font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+body.nivasya-app .admin-heading h1 { margin: .3rem 0; color: var(--nv-ink); font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -.06em; }
+body.nivasya-app .admin-subtitle { margin: 0; color: var(--nv-muted); }
+body.nivasya-app .admin-primary-action { display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1rem; color: #fff; background: var(--nv-brand); border-radius: 12px; font-weight: 750; text-decoration: none; }
+body.nivasya-app .admin-search { display: flex; align-items: center; gap: .7rem; min-height: 3.25rem; margin-bottom: 1rem; padding: 0 1rem; background: var(--nv-surface); border: 1px solid var(--nv-line); border-radius: 14px; box-shadow: var(--nv-shadow-sm); }
+body.nivasya-app .admin-search input { flex: 1; min-width: 0; border: 0; outline: 0; }
+body.nivasya-app .admin-table-wrap { overflow-x: auto; background: var(--nv-surface); border: 1px solid var(--nv-line); border-radius: var(--nv-radius-lg); box-shadow: var(--nv-shadow-md); }
+body.nivasya-app .admin-table { width: 100%; margin: 0; border-collapse: collapse; }
+body.nivasya-app .admin-table th { color: var(--nv-muted); background: #faf8fc; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; }
+body.nivasya-app .admin-table th,
+body.nivasya-app .admin-table td { padding: 1rem 1.1rem; border-bottom: 1px solid var(--nv-line); vertical-align: middle; }
+body.nivasya-app .admin-table tr:last-child td { border-bottom: 0; }
+body.nivasya-app .admin-listing-cell { display: flex; align-items: center; gap: .8rem; min-width: 16rem; }
+body.nivasya-app .admin-listing-cell img { width: 3.4rem; height: 3.4rem; object-fit: cover; border-radius: 12px; }
+body.nivasya-app .admin-listing-cell a { color: var(--nv-ink); font-weight: 750; }
+body.nivasya-app .admin-listing-cell small,
+body.nivasya-app .admin-table td small { display: block; color: var(--nv-muted); }
+body.nivasya-app td.admin-actions {
+    display: table-cell;
+    text-align: right !important;
+    white-space: nowrap;
+}
+body.nivasya-app .admin-page {
+    padding-top: clamp(2rem, 4vw, 3.5rem) !important;
+    padding-bottom: 3rem;
+}
+body.nivasya-app .admin-table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+body.nivasya-app .admin-table td {
+    border-bottom: 1px solid var(--nv-line);
+}
+body.nivasya-app .admin-table tbody tr:last-child td { border-bottom: 0; }
+body.nivasya-app .admin-table tbody tr:hover { background: #faf8fd; }
+body.nivasya-app .admin-listing-cell a { text-decoration: none; }
+body.nivasya-app .admin-listing-cell a:hover { text-decoration: underline; }
+body.nivasya-app td.admin-actions form { display: inline-block; }
+body.nivasya-app .admin-action { display: inline-flex; align-items: center; gap: .4rem; padding: .55rem .75rem; background: #fff; border: 1px solid var(--nv-line); border-radius: 10px; font-size: .82rem; font-weight: 700; text-decoration: none; }
+body.nivasya-app .admin-edit:hover { color: var(--nv-brand); border-color: var(--nv-brand); }
+body.nivasya-app .admin-delete { color: var(--nv-danger); }
+body.nivasya-app .admin-delete:hover { background: #fff0f2; border-color: #e4a8b4; }
+
+/* ---------- error, empty and footer states ---------- */
+
+body.nivasya-app .error-page { min-height: 58vh; margin: 0 !important; }
+body.nivasya-app .error-content { width: min(100%, 36rem); margin-inline: auto; padding: 2rem; background: rgba(255,255,255,.9); border: 1px solid var(--nv-line); border-radius: var(--nv-radius-lg); box-shadow: var(--nv-shadow-md); }
+body.nivasya-app .error-image { width: 9rem; height: 7rem; object-fit: cover; border-radius: 16px; opacity: .9; }
+body.nivasya-app .error-heading { color: var(--nv-ink); font-weight: 800; letter-spacing: -.04em; }
+body.nivasya-app .error-message { border: 0; border-radius: 12px; }
+
+body.nivasya-app .main-ftr { margin-top: 4rem; padding: 2.5rem var(--nv-gutter) 1.25rem; background: linear-gradient(120deg, #f0ebf7, #fbf1e7); border-top: 1px solid var(--nv-line); }
+body.nivasya-app .ftr-nav { height: auto; min-height: 2.5rem; gap: 1.25rem; margin: .85rem 0 1.5rem; border-color: var(--nv-line); }
+body.nivasya-app .ftr-nav-m { margin: 0; padding: .35rem 0 .65rem; color: var(--nv-ink-soft); text-decoration: none; }
+body.nivasya-app .ftr-nav-m:hover { color: var(--nv-brand); border-color: var(--nv-brand); }
+body.nivasya-app .ftr-nav-pop { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem 1.4rem; }
+body.nivasya-app .ftr-nav-pop > div { width: auto; margin: 0; padding: 0; }
+body.nivasya-app .ftr-mdl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; padding-top: 1.25rem; }
+body.nivasya-app .ftr-mdl > div { width: auto; min-width: 0; margin: 0; padding: 0; border: 0; }
+body.nivasya-app .ftr-mdl-cont { gap: .55rem; }
+body.nivasya-app .ftr-mdl-cont > div > span { color: var(--nv-muted); cursor: default; }
+body.nivasya-app .ftr-mdl-cont > div > span:hover { color: var(--nv-muted); text-decoration: none; }
+body.nivasya-app .ftr-copy { margin: 1.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--nv-line); }
+body.nivasya-app .ftr-hr,
+body.nivasya-app .ftr-ritish { display: none; }
+
+/* ---------- responsive contract ---------- */
+
+@media (max-width: 1199px) {
+    body.nivasya-app .listing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    body.nivasya-app .profile-box { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body.nivasya-app .ftr-nav-pop { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+    body.nivasya-app .filters-main { grid-template-columns: minmax(0, 1fr) auto auto; }
+    body.nivasya-app .main-profile-detail { grid-template-columns: auto minmax(0, 1fr); }
+    body.nivasya-app .main-profile-detail .manage { grid-column: 1 / -1; }
+    body.nivasya-app .ftr-nav-pop { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+    body.nivasya-app .nav-box:has(#nav-search-hide),
+    body.nivasya-app #nav-main:has(#nav-search-hide) { height: 128px; }
+    body.nivasya-app #nav-main-bar { height: 72px; flex: 0 0 72px; }
+    body.nivasya-app #nav-search-hide { width: calc(100% - 2 * var(--nv-gutter)); }
+    body.nivasya-app #nav-search-hide .nav-search { min-width: 0; }
+    body.nivasya-app .filters-main { grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; }
+    body.nivasya-app .category-rail .category-arrow { width: 1.9rem; height: 1.9rem; flex-basis: 1.9rem; }
+    body.nivasya-app .category-rail #filters > a { margin: 0 .4rem; }
+    body.nivasya-app .tax-filter-icon-small { margin: 0 !important; }
+    body.nivasya-app .showfilter .main { height: 100dvh; max-height: 100dvh; border-radius: 0; }
+    body.nivasya-app .showfilter { padding: 0; }
+    body.nivasya-app .showfilter .main > header.nav.fixed-top { border-radius: 0; }
+    body.nivasya-app .listing-form .row > [class*="col-"] { min-width: 0; }
+}
+
+@media (max-width: 700px) {
+    body.nivasya-app .pageblur > .container { width: min(100% - 2rem, var(--nv-content)); }
+    body.nivasya-app .listing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; }
+    body.nivasya-app .show-body { width: 100%; }
+    body.nivasya-app .show-card-img { aspect-ratio: 4 / 3; }
+    body.nivasya-app .profile-box { grid-template-columns: 1fr; }
+    body.nivasya-app .admin-heading { align-items: flex-start; flex-direction: column; }
+    body.nivasya-app .ftr-nav-pop,
+    body.nivasya-app .ftr-mdl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+    body.nivasya-app .admin-table td.admin-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        white-space: normal;
+    }
+    body.nivasya-app .admin-table td.admin-actions::before { margin-right: auto; }
+    body.nivasya-app .admin-table-wrap { background: transparent; border: 0; box-shadow: none; }
+}
+
+@media (min-width: 768px) {
+    body.nivasya-app td.admin-actions { display: table-cell; }
+}
+
+@media (max-width: 520px) {
+    body.nivasya-app .listing-pagination { flex-wrap: wrap; gap: .3rem; }
+    body.nivasya-app .listing-pagination .listing-page-control span { display: none; }
+    body.nivasya-app #nav-main-bar { width: calc(100% - 1.5rem); }
+    body.nivasya-app .nivasya-brand { font-size: 1.1rem; }
+    body.nivasya-app .nivasya-brand img { width: 32px; }
+    body.nivasya-app .listing-grid { grid-template-columns: 1fr; }
+    body.nivasya-app .filters-main { margin-top: .75rem; padding: .25rem; }
+    body.nivasya-app .tax-filter { width: 100%; min-width: 0; }
+    body.nivasya-app .update-change { grid-template-columns: 1fr; }
+    body.nivasya-app .main-profile-detail { grid-template-columns: 1fr; text-align: center; }
+    body.nivasya-app .profile-img { justify-self: center; }
+    body.nivasya-app .ftr-nav-pop,
+    body.nivasya-app .ftr-mdl { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.nivasya-app *,
+    body.nivasya-app *::before,
+    body.nivasya-app *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

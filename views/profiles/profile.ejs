@@ -23,8 +23,18 @@
 <link rel="stylesheet" href="/css/profile.css">
 
 <link rel="stylesheet" href="/css/delete-confirm.css">
+<link rel="stylesheet" href="/css/workspace.css">
 
-<div>
+<div class="profile-workspace">
+
+    <header class="workspace-heading">
+        <div>
+            <p class="workspace-kicker"><i class="fa-regular fa-user" aria-hidden="true"></i> Your workspace</p>
+            <h1>Profile</h1>
+            <p>Manage your hosting activity and account.</p>
+        </div>
+        <a class="workspace-link" href="/listings"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Browse stays</a>
+    </header>
 
     <div class="main-profiles profile-dashboard mt-2">
 
@@ -62,6 +72,8 @@
             </div>
 
             <div class="profile-user">
+
+                <p class="workspace-kicker">Member profile</p>
 
                 <h3>
                     <span>Name : </span>
@@ -224,6 +236,11 @@
 
             </form>
 
+        </div>
+
+        <div class="profile-activity-heading">
+            <h2>Activity</h2>
+            <p>Manage the stays you host and the reviews you share.</p>
         </div>
 
         <div class="choose-list" role="tablist" aria-label="Profile activity">
@@ -541,49 +558,16 @@
 
                         <div class="index-res-img">
 
-                            <div
-                                class="card-body mt-1 ms-2 review-body"
-                            >
-
-                                <span>
-                                    <b>Date :</b>
-
-                                    <%= review.createdAt.toLocaleDateString("en-IN") %>
-                                </span>
-
-                                <br>
-
-                                <span>
-                                    <b>Time :</b>
-
-                                    <%= review.createdAt.toLocaleTimeString("en-IN", {
-                                        hour: "2-digit",
-                                        minute: "2-digit",
-                                        second: "2-digit"
-                                    }) %>
-                                </span>
-
-                                <br>
-
-                                <span>
-                                    <b>Comment :</b>
-
-                                    <%= review.comment %>
-                                </span>
-
-                                <br>
-
-                                <span class="ratingBox">
-
-                                    <b>Rating : &nbsp;</b>
-
-                                    <p
-                                        class="starability-result"
-                                        data-rating="<%= review.rating %>"
-                                    ></p>
-
-                                </span>
-
+                            <div class="card-body review-body">
+                                <div class="review-card-heading">
+                                    <span class="review-card-label"><i class="fa-regular fa-comment" aria-hidden="true"></i> Guest review</span>
+                                    <span class="review-card-score"><i class="fa-solid fa-star" aria-hidden="true"></i> <%= review.rating %>/5</span>
+                                </div>
+                                <p class="review-card-comment"><%= review.comment %></p>
+                                <time class="review-card-date" datetime="<%= review.createdAt.toISOString() %>">
+                                    <%= review.createdAt.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) %>
+                                    · <%= review.createdAt.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }) %>
+                                </time>
                             </div>
 
                             <div class="lists-btn mt-1">

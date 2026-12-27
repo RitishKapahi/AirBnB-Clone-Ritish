@@ -2,7 +2,7 @@
   "engines": {
     "node": "24.x"
   },
-  "name": "airbnb-clone-by-ritish-kapahi",
+  "name": "nivasya",
   "version": "1.0.0",
   "main": "app.js",
   "scripts": {
@@ -11,14 +11,14 @@
     "seed:community": "node scripts/seed-demo-community.js"
   },
   "keywords": [
-    "airbnb-clone",
+    "rental-marketplace",
     "nodejs",
     "express",
     "mongodb"
   ],
   "author": "Ritish Kapahi",
   "license": "ISC",
-  "description": "AirBnB Clone By Ritish Kapahi - A full-stack Airbnb-inspired listings app built with Node.js, Express, MongoDB, and EJS. Created September 2026.",
+  "description": "Nivasya is a full-stack rental marketplace built with Node.js, Express, MongoDB, and EJS.",
   "dependencies": {
     "@mapbox/mapbox-sdk": "^0.16.0",
     "cloudinary": "^1.41.3",

@@ -1,0 +1,350 @@
+/* Member and hosting workspaces share the same spacing and surface system. */
+body.nivasya-app :is(.profile-workspace, .listing-workspace, .settings-workspace) {
+    --ws-line: #e4deeb;
+    --ws-muted: #685e74;
+    --ws-accent: #6245a0;
+    --ws-soft: #f2edf9;
+    --ws-surface: #fff;
+    --ws-shadow: 0 12px 36px rgba(47, 33, 68, .08);
+    color: #211b2d;
+}
+
+body.nivasya-app .workspace-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0 0 1.75rem;
+}
+body.nivasya-app .workspace-heading h1 {
+    margin: .3rem 0 .35rem;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 800;
+    letter-spacing: -.055em;
+    line-height: 1.12;
+}
+body.nivasya-app :is(.workspace-heading, .settings-panel-heading, .profile-activity-heading, .workspace-section-heading) p,
+body.nivasya-app .workspace-guide > p:not(.workspace-kicker) {
+    margin: 0;
+    color: var(--ws-muted);
+    line-height: 1.55;
+}
+body.nivasya-app .workspace-kicker {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin: 0 0 .45rem !important;
+    color: var(--ws-accent) !important;
+    font-size: .73rem;
+    font-weight: 800;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+}
+body.nivasya-app .workspace-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    flex-shrink: 0;
+    padding: .65rem .95rem;
+    color: var(--ws-accent);
+    background: var(--ws-surface);
+    border: 1px solid var(--ws-line);
+    border-radius: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+body.nivasya-app .workspace-link:hover { background: var(--ws-soft); border-color: var(--ws-accent); }
+
+/* Profile */
+body.nivasya-app .profile-workspace { max-width: 72rem; margin: clamp(1.5rem, 4vw, 3.5rem) auto 4rem; }
+body.nivasya-app .profile-workspace .main-profiles { width: 100%; margin: 0 !important; }
+body.nivasya-app .profile-workspace .main-profile-detail {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin: 0;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    background: linear-gradient(115deg, #fff 42%, #eee5f8 100%);
+    border: 1px solid var(--ws-line);
+    border-radius: 24px;
+    box-shadow: var(--ws-shadow);
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+body.nivasya-app .profile-workspace .main-profile-detail::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 18rem;
+    height: 18rem;
+    right: -8rem;
+    top: -11rem;
+    border: 1px solid rgba(98, 69, 160, .18);
+    border-radius: 50%;
+    box-shadow: 0 0 0 24px rgba(98, 69, 160, .035), 0 0 0 48px rgba(98, 69, 160, .025);
+    pointer-events: none;
+}
+body.nivasya-app .profile-workspace .profile-img {
+    width: clamp(100px, 13vw, 156px);
+    height: clamp(100px, 13vw, 156px);
+    border: 4px solid #fff;
+    border-radius: 50%;
+    overflow: visible;
+}
+body.nivasya-app .profile-workspace .profile-img img { border: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; box-shadow: none; }
+body.nivasya-app .profile-workspace .profile-img > #change-image {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    bottom: 0;
+    right: 0;
+    opacity: 1;
+    background: var(--ws-accent);
+    border: 2px solid white;
+    border-radius: 50%;
+}
+body.nivasya-app .profile-workspace #change-image a {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    color: white;
+    font-size: .95rem;
+    line-height: 1;
+    text-decoration: none;
+    border-radius: 50%;
+}
+body.nivasya-app .profile-workspace .profile-user { align-items: flex-start; }
+body.nivasya-app .profile-workspace .profile-user h3:first-of-type { font-size: clamp(1.45rem, 3vw, 2.15rem); font-weight: 800; letter-spacing: -.045em; }
+body.nivasya-app .profile-workspace .profile-user h3,
+body.nivasya-app .profile-workspace .profile-user h4 { margin: .3rem 0; overflow-wrap: anywhere; }
+body.nivasya-app .profile-workspace .profile-user h3:first-of-type span { display: none; }
+body.nivasya-app .profile-workspace .main-profile-detail .manage { gap: .5rem; }
+body.nivasya-app .profile-workspace .manage form button { margin: 0; border-radius: 12px; font-size: .85rem; }
+body.nivasya-app .profile-workspace .manage .update { background: var(--ws-accent); color: white; border-color: var(--ws-accent); }
+body.nivasya-app .profile-workspace .manage .list-delete { background: transparent; color: #97334a; border-color: #e8ccd4; box-shadow: none; }
+body.nivasya-app .profile-activity-heading { margin-top: 2.75rem; }
+body.nivasya-app .profile-activity-heading h2 { margin: 0 0 .25rem; font-size: 1.65rem; font-weight: 800; letter-spacing: -.04em; }
+body.nivasya-app .profile-workspace .choose-list { margin: 1.1rem 0 1.5rem; border-radius: 14px; background: #eee9f4; box-shadow: none; }
+body.nivasya-app .profile-workspace .choose-list div:has(input:checked) { border-radius: 10px; color: var(--ws-accent); }
+body.nivasya-app .profile-workspace .listing-count { justify-content: space-between; flex-wrap: wrap; padding: 1rem 0; }
+body.nivasya-app .profile-workspace .listing-count form { flex-direction: row; flex-wrap: wrap; gap: .5rem; }
+body.nivasya-app .profile-workspace .listing-count .deleteAll { margin: 0; border-radius: 12px; font-size: .82rem; }
+body.nivasya-app .profile-workspace .profile-box .listing-card { background: var(--ws-surface) !important; border: 1px solid var(--ws-line) !important; border-radius: 18px; overflow: hidden; }
+body.nivasya-app .profile-workspace .profile-box .card-img { border-radius: 16px 16px 0 0 !important; margin: 0; box-shadow: none !important; }
+body.nivasya-app .profile-workspace .profile-box .card-body { padding: 1rem !important; }
+body.nivasya-app .profile-workspace .lists-btn { padding: 0 .85rem .85rem; margin: 0; }
+body.nivasya-app .profile-workspace .lists-btn .list-btn { margin: 0; border-radius: 10px; font-size: .8rem; }
+body.nivasya-app .profile-workspace .profile-empty { background: #fff; border: 1px solid var(--ws-line); border-radius: 20px; box-shadow: var(--ws-shadow); }
+
+/* Listing creation */
+body.nivasya-app .listing-workspace { width: 100%; max-width: 76rem; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3.5rem) 0 2rem !important; }
+body.nivasya-app .workspace-listing-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 19rem); align-items: start; gap: clamp(1.25rem, 3vw, 2.5rem); }
+body.nivasya-app .workspace-listing-main { min-width: 0; }
+body.nivasya-app .listing-workspace .listing-form { padding: clamp(1.25rem, 3vw, 2.5rem); border-radius: 22px; box-shadow: var(--ws-shadow); }
+body.nivasya-app .workspace-form-section + .workspace-form-section { border-top: 1px solid var(--ws-line); padding-top: 1.75rem; margin-top: 1.75rem; }
+body.nivasya-app .workspace-section-heading { display: flex; align-items: flex-start; gap: .85rem; margin-bottom: 1.4rem; }
+body.nivasya-app .workspace-section-heading > span,
+body.nivasya-app .workspace-guide nav a > span { display: grid; place-items: center; flex: 0 0 2.15rem; width: 2.15rem; height: 2.15rem; border-radius: 10px; color: var(--ws-accent); background: var(--ws-soft); font-size: .75rem; font-weight: 800; }
+body.nivasya-app :is(.workspace-section-heading h2, .settings-panel-heading h2, .workspace-guide h2) { margin: 0 0 .25rem; font-size: 1.3rem; font-weight: 800; letter-spacing: -.035em; }
+body.nivasya-app .workspace-form-section > .mt-4 { margin-top: 0 !important; }
+body.nivasya-app #listing-property > .mt-4 > h5 { display: none; }
+body.nivasya-app .workspace-form-section .form-check { padding-top: .35rem; padding-bottom: .35rem; }
+body.nivasya-app .workspace-form-actions { border-top: 1px solid var(--ws-line); padding-top: 1.25rem; }
+body.nivasya-app .workspace-guide { position: sticky; top: 96px; margin-top: 6.5rem; padding: 1.35rem; border: 1px solid var(--ws-line); border-radius: 20px; background: linear-gradient(145deg, #fff, #f4effa); box-shadow: var(--ws-shadow); }
+body.nivasya-app .workspace-guide nav { display: grid; margin: 1.1rem 0; }
+body.nivasya-app .workspace-guide nav a { display: flex; align-items: center; gap: .65rem; padding: .65rem 0; border-bottom: 1px solid var(--ws-line); text-decoration: none; font-weight: 700; font-size: .85rem; }
+body.nivasya-app .workspace-guide nav a > i { margin-left: auto; font-size: .7rem; color: var(--ws-muted); }
+body.nivasya-app .workspace-guide nav a:hover { color: var(--ws-accent); }
+body.nivasya-app .workspace-guide-tip { display: flex; gap: .65rem; padding: .85rem; background: #ebe3f6; border-radius: 12px; color: #4d347f; font-size: .82rem; line-height: 1.5; }
+body.nivasya-app .workspace-form-section { scroll-margin-top: 96px; }
+
+/* Account settings */
+body.nivasya-app .settings-workspace { width: min(100%, 72rem); margin: clamp(1.5rem, 4vw, 3.5rem) auto 4rem !important; }
+body.nivasya-app .settings-workspace > .col-md-8 {
+    display: grid;
+    grid-template-columns: minmax(11rem, 16rem) minmax(0, 1fr);
+    gap: 1.5rem 2rem;
+    width: 100%;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    border-radius: 24px;
+    box-shadow: var(--ws-shadow);
+}
+body.nivasya-app .settings-workspace .settings-heading { grid-column: 1 / -1; margin: 0; padding-bottom: 1.5rem; border-bottom: 1px solid var(--ws-line); }
+body.nivasya-app .settings-workspace .update-change { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: .5rem; margin: 0; }
+body.nivasya-app .settings-workspace .update-change > div { flex: 0 0 auto; min-height: 0; }
+body.nivasya-app .settings-workspace .update-change label { display: flex; align-items: center; gap: .75rem; height: auto; min-height: 3.1rem; padding: .75rem; border-radius: 12px; background: #fff; text-align: left; }
+body.nivasya-app .settings-workspace .update-change label i { width: 1.2rem; text-align: center; }
+body.nivasya-app .settings-workspace .update-change label:has(+ input:checked) { background: var(--ws-soft); color: var(--ws-accent); border-color: var(--ws-accent); }
+body.nivasya-app .settings-workspace :is(#detail-box, #password-box, #image-box) { min-width: 0; padding: clamp(1rem, 2.5vw, 2rem); background: #faf8fd; border: 1px solid var(--ws-line); border-radius: 18px; }
+body.nivasya-app .settings-panel-heading { margin-bottom: 1.5rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--ws-line); }
+body.nivasya-app .settings-panel-heading h2 { margin: 0 0 .25rem; font-size: clamp(1.35rem, 2.5vw, 1.8rem); }
+body.nivasya-app .settings-workspace .form-control { background: #fff; }
+body.nivasya-app .settings-workspace #detail-box form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem 1rem; }
+body.nivasya-app .settings-workspace #detail-box form > :is(.mb-3:nth-child(3), .mb-3:nth-child(4)) { grid-column: 1 / -1; }
+body.nivasya-app .settings-workspace form > button[type="submit"] { justify-self: start; min-width: 7rem; }
+
+@media (max-width: 850px) {
+    body.nivasya-app .workspace-listing-grid { grid-template-columns: minmax(0, 1fr); }
+    body.nivasya-app .workspace-guide { position: static; margin: 0; }
+    body.nivasya-app .settings-workspace > .col-md-8 { grid-template-columns: minmax(0, 1fr); }
+    body.nivasya-app .settings-workspace .update-change { flex-direction: row; flex-wrap: wrap; }
+    body.nivasya-app .settings-workspace .update-change > div { flex: 1 1 8rem; }
+    body.nivasya-app .profile-workspace .main-profile-detail { grid-template-columns: auto minmax(0, 1fr); }
+    body.nivasya-app .profile-workspace .main-profile-detail .manage { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; }
+}
+@media (max-width: 560px) {
+    body.nivasya-app .workspace-heading { align-items: flex-start; flex-direction: column; }
+    body.nivasya-app .profile-workspace .main-profile-detail { grid-template-columns: 1fr; text-align: left; }
+    body.nivasya-app .profile-workspace .profile-img { justify-self: start; }
+    body.nivasya-app .settings-workspace .update-change { display: grid; grid-template-columns: 1fr; }
+    body.nivasya-app .settings-workspace #detail-box form { grid-template-columns: 1fr; }
+    body.nivasya-app .profile-workspace .listing-count { align-items: flex-start; flex-direction: column; }
+    body.nivasya-app .settings-workspace :is(#detail-box, #password-box, #image-box) { padding: 1rem; }
+}
+/* Activity cards use a shared surface and a consistent content inset. */
+body.nivasya-app .profile-workspace .profile-box {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1.25rem;
+    align-items: stretch;
+}
+body.nivasya-app .profile-workspace .profile-box > .listing-link {
+    min-width: 0;
+    height: 100%;
+}
+body.nivasya-app .profile-workspace .profile-box .listing-card {
+    height: 100%;
+    border: 1px solid var(--ws-line) !important;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(47, 33, 68, .06);
+}
+body.nivasya-app .profile-workspace .profile-box .index-res-img {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-width: 0;
+}
+body.nivasya-app .profile-workspace .profile-box .card-img {
+    width: 100%;
+    aspect-ratio: 20 / 19;
+    overflow: hidden;
+    margin: 0 !important;
+}
+body.nivasya-app .profile-workspace .profile-box .card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0 !important;
+}
+body.nivasya-app .profile-workspace .profile-box .listing-card .card-body {
+    flex: 1;
+    margin: 0 !important;
+    padding: 1rem 1.1rem !important;
+    min-width: 0;
+}
+body.nivasya-app .profile-workspace .profile-box .card-text {
+    margin: 0;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+body.nivasya-app .profile-workspace .profile-box .card-text b {
+    font-size: 1.03rem;
+    font-weight: 750;
+}
+body.nivasya-app .profile-workspace .profile-box .card-text span {
+    color: var(--ws-muted);
+    font-size: .9rem;
+}
+body.nivasya-app .profile-workspace .profile-box .lists-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    padding: .8rem 1.1rem 1rem;
+    margin: 0 !important;
+    border-top: 1px solid var(--ws-line);
+}
+body.nivasya-app .profile-workspace .profile-box .lists-btn form { margin: 0; }
+body.nivasya-app .profile-workspace .profile-box .lists-btn .list-btn {
+    min-width: 5.2rem;
+    min-height: 2.35rem;
+    margin: 0;
+}
+body.nivasya-app .profile-workspace .profile-box .review-body {
+    display: flex;
+    flex-direction: column;
+    gap: .85rem;
+    background: #fff;
+}
+body.nivasya-app .review-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+}
+body.nivasya-app .review-card-label {
+    color: var(--ws-accent);
+    font-size: .78rem;
+    font-weight: 750;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+body.nivasya-app .review-card-score {
+    padding: .3rem .6rem;
+    border-radius: 8px;
+    color: #684900;
+    background: #fff2cf;
+    font-size: .82rem;
+    font-weight: 750;
+}
+body.nivasya-app .review-card-comment {
+    margin: 0;
+    color: #292232;
+    font-size: 1rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+body.nivasya-app .review-card-date { color: var(--ws-muted); font-size: .8rem; }
+
+/* Align the guide with the form and keep the heading on the full grid. */
+body.nivasya-app .workspace-listing-grid { column-gap: clamp(1.25rem, 3vw, 2.5rem); row-gap: 1.5rem; }
+body.nivasya-app .workspace-listing-main { display: contents; }
+body.nivasya-app .workspace-listing-main > .workspace-heading { grid-column: 1 / -1; margin: 0 !important; }
+body.nivasya-app .workspace-listing-main > .listing-form { grid-column: 1; grid-row: 2; min-width: 0; }
+body.nivasya-app .workspace-listing-grid > .workspace-guide { grid-column: 2; grid-row: 2; margin: 0; align-self: start; }
+
+/* Keep account navigation and its identity summary together. */
+body.nivasya-app .settings-sidebar { min-width: 0; align-self: start; }
+body.nivasya-app .settings-account-summary {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .9rem;
+    margin-top: 1rem;
+    border: 1px solid var(--ws-line);
+    border-radius: 14px;
+    background: var(--ws-soft);
+    overflow-wrap: anywhere;
+}
+body.nivasya-app .settings-account-summary img {
+    width: 3rem;
+    height: 3rem;
+    flex: 0 0 3rem;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    object-fit: cover;
+}
+body.nivasya-app .settings-account-summary strong,
+body.nivasya-app .settings-account-summary span { display: block; }
+body.nivasya-app .settings-account-summary span { color: var(--ws-muted); font-size: .76rem; }
+body.nivasya-app .settings-workspace :is(#detail-box, #password-box, #image-box) { align-self: start; }
+@media (max-width: 850px) {
+    body.nivasya-app .workspace-listing-main > .listing-form { grid-column: 1; grid-row: 3; }
+    body.nivasya-app .workspace-listing-grid > .workspace-guide { grid-column: 1; grid-row: 2; position: static; }
+    body.nivasya-app .settings-account-summary { max-width: 22rem; }
+}
+@media (max-width: 560px) {
+    body.nivasya-app .profile-workspace .profile-box { grid-template-columns: 1fr; }
+}

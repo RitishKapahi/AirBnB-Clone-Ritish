@@ -22,7 +22,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WonderLust</title>
+    <title>Nivasya</title>
 </head>
 </html>
 -->
@@ -45,7 +45,7 @@
 
 <div class="filters-main">
 
-    <div id="filters">
+    <div class="category-rail">
 
         <button
             type="button"
@@ -58,6 +58,7 @@
             <i class="fa-solid fa-angle-left"></i>
         </button>
 
+        <div id="filters">
         <a href="/listings/">
             <div class="filter ALL ps-2 pe-2">
 
@@ -472,6 +473,8 @@
             </div>
         </a>
 
+        </div>
+
         <button
             type="button"
             class="category-arrow right_img_button"
@@ -485,16 +488,15 @@
 
     </div>
 
-    <div
+    <button
+        type="button"
         class="tax-toggle tax-filter-icon filterIcon me-2 ms-2"
         onclick="filterClick()"
-        role="button"
-        tabindex="0"
         aria-expanded="false"
         aria-label="Open filters"
     >
 
-        <div
+        <span
             class="form-check form-switch form-check-reverse pe-1"
             style="cursor: pointer;"
         >
@@ -505,28 +507,26 @@
                 aria-hidden="true"
             ></i>
 
-            <label
+            <span
                 class="form-check-label"
-                for="filter-icon"
                 style="cursor: pointer;"
             >
                 Filters
-            </label>
+            </span>
 
-        </div>
+        </span>
 
-    </div>
+    </button>
 
-    <div
+    <button
+        type="button"
         class="tax-toggle tax-filter-icon-small filterIcon me-2 ms-2"
         onclick="filterClick()"
-        role="button"
-        tabindex="0"
         aria-expanded="false"
         aria-label="Open filters"
     >
 
-        <div
+        <span
             class="form-check form-switch form-check-reverse pe-0"
         >
 
@@ -537,9 +537,9 @@
                 aria-hidden="true"
             ></i>
 
-        </div>
+        </span>
 
-    </div>
+    </button>
 
     <div class="tax-toggle tax-filter">
 
@@ -635,27 +635,23 @@
 
                     <div class="card-img">
 
-                        <img
+                        <button
+                            type="button"
                             class="heart heart-r <%= isFavorite ? "" : "d-none" %>"
-                            src="/Icon/heart-red.png"
-                            alt="Remove listing from favourites"
                             data-favorite-id="<%= listing._id %>"
                             data-authenticated="<%= currUser ? "true" : "false" %>"
                             aria-pressed="<%= isFavorite %>"
-                            role="button"
-                            style="opacity: 1; z-index: 5;"
-                        >
+                            aria-label="Remove <%= listing.title %> from favourites"
+                        ><i class="fa-solid fa-heart" aria-hidden="true"></i></button>
 
-                        <img
+                        <button
+                            type="button"
                             class="heart heart-b <%= isFavorite ? "d-none" : "" %>"
-                            src="/Icon/heart-black.png"
-                            alt="Add listing to favourites"
                             data-favorite-id="<%= listing._id %>"
                             data-authenticated="<%= currUser ? "true" : "false" %>"
                             aria-pressed="<%= isFavorite %>"
-                            role="button"
-                            style="z-index: 6;"
-                        >
+                            aria-label="Add <%= listing.title %> to favourites"
+                        ><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
 
                         <img
                             src="<%= listing.image?.url || "/Icon/listing-img-pre.png" %>"
@@ -668,23 +664,16 @@
                     <!-- set date  -->
 
                     <%
-                        let day =
-                            Math.floor(Math.random() * 4 + 2);
-
-                        let no =
-                            Math.floor(Math.random() * 28 + 1);
-
-                        let date =
-                            (new Date("2024-09-10")).getDate() +
-                            no;
-
-                        let dateA =
-                            (new Date("2024-09-10")).getDate() +
-                            no +
-                            day;
-
-                        let month =
-                            Date().split(" ")[1];
+                        const seed = parseInt(String(listing._id).slice(-4), 16) || 0;
+                        const day = 2 + seed % 4;
+                        const start = new Date();
+                        start.setDate(start.getDate() + 1 + seed % 25);
+                        const end = new Date(start);
+                        end.setDate(end.getDate() + day);
+                        const month = d => d.toLocaleDateString("en-GB", { month: "short" });
+                        const dateRange = month(start) === month(end)
+                            ? `${start.getDate()}–${end.getDate()} ${month(end)}`
+                            : `${start.getDate()} ${month(start)} – ${end.getDate()} ${month(end)}`;
                     %>
 
                     <div class="card-body mt-1 ms-2">
@@ -712,10 +701,9 @@
                             </p>
 
                             <p class="listing-card-stay">
-                                <span class="tax-info">
-                                    <%= day %> nights <span aria-hidden="true">•</span>
-                                </span>
-                                <span><%= date %>–<%= dateA %> <%= month %></span>
+                                <span><%= day %> nights</span>
+                                <span aria-hidden="true"> · </span>
+                                <span><%= dateRange %></span>
                             </p>
 
                             <p class="listing-card-price">

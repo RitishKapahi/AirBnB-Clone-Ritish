@@ -20,16 +20,27 @@
 
 <link rel="stylesheet" href="/css/button-style.css">
 <link rel="stylesheet" href="/css/auth-account.css">
+<link rel="stylesheet" href="/css/workspace.css">
 
-<div class="row mt-3 mx-auto account-flow">
+<div class="row mt-3 mx-auto account-flow settings-workspace">
 
     <div class="col-md-8 mx-auto">
 
+        <header class="workspace-heading settings-heading">
+            <div>
+                <p class="workspace-kicker"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Account workspace</p>
+                <h1>Account settings</h1>
+                <p>Manage your personal details, password and profile photo.</p>
+            </div>
+            <a class="workspace-link" href="/profile"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Profile</a>
+        </header>
+
+        <aside class="settings-sidebar">
         <div class="update-change" role="tablist" aria-label="Account settings">
 
             <div>
                 <label for="detail-find">
-                    Update Details
+                    <i class="fa-regular fa-id-card" aria-hidden="true"></i><span>Personal details</span>
                 </label>
 
                 <input
@@ -47,7 +58,7 @@
 
                 <div>
                     <label for="password-find">
-                        Update Password
+                    <i class="fa-solid fa-lock" aria-hidden="true"></i><span>Password</span>
                     </label>
 
                     <input
@@ -64,7 +75,7 @@
 
             <div>
                 <label for="image-find">
-                    Update Image
+                    <i class="fa-regular fa-image" aria-hidden="true"></i><span>Profile photo</span>
                 </label>
 
                 <input
@@ -79,9 +90,15 @@
 
         </div>
 
+        <div class="settings-account-summary">
+            <img src="<%= user.image?.url || '/Icon/navbar-icon-user.png' %>" alt="" width="48" height="48">
+            <div><strong>@<%= user.username %></strong><span>Signed-in account</span></div>
+        </div>
+        </aside>
+
         <div id="password-box">
 
-            <h2>Update User Password</h2>
+            <div class="settings-panel-heading"><h2>Change password</h2><p>Enter your current password and choose a new one.</p></div>
 
             <form
                 method="post"
@@ -185,7 +202,7 @@
 
         <div id="detail-box">
 
-            <h2>Update User Details</h2>
+            <div class="settings-panel-heading"><h2>Personal details</h2><p>Update the information associated with your account.</p></div>
 
             <form
                 action="/update-account/<%= user._id %>"
@@ -343,7 +360,7 @@
 
         <div id="image-box">
 
-            <h2>Update User Image</h2>
+            <div class="settings-panel-heading"><h2>Profile photo</h2><p>Choose a new image for your Nivasya profile.</p></div>
 
             <form
                 action="/update-image/<%= user._id %>"

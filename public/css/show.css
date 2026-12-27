@@ -26,15 +26,8 @@
     .show-body>div{
         width: 100% !important  ;
     }
-    .offset-2{
+    .show-body .offset-2{
         margin-left: 0px !important;
-    }
-    .container{
-        display: flex !important;
-        flex-direction: column;
-        align-items: center;
-        margin: 0px auto !important;
-        max-width: 450px !important;
     }
     }
     @media (max-width: 568px) {
@@ -43,11 +36,11 @@
             aspect-ratio: var(--listing-image-ratio, 20 / 19);
         }
     }
-    .card-body{
+    .show-main .card-body{
         display: flex;
         flex-direction: column;
     }
-    .card-body>p{
+    .show-main .card-body>p{
         margin-bottom: 0.6rem;
     }
     /* btns ----edit or delete---- */
@@ -65,7 +58,7 @@
         display: flex;
         flex-direction: row;
         justify-content: space-between;
-        max-width: 50px !important;
+        max-width: none !important;
     }
     @media (min-width: 991px) {
         .review-main{
@@ -85,10 +78,10 @@
         right: 20px;
         top: 8px;
     }
-    .card-title , .card-text{
+    .show-main .card-title , .show-main .card-text{
         display: inline !important;
     }
-    .card-title{
+    .show-main .card-title{
         width: 6rem;
         margin-right: 10px;
     }

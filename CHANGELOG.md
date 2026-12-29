@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Live compatibility
+- Updated the Content Security Policy to allow seeded Unsplash listing photos
+  and the existing inline filter and image-preview event handlers.
+
 ### Reliability and operations
 - Added process liveness and MongoDB readiness endpoints, request IDs, Helmet
   security headers, and graceful local shutdown.

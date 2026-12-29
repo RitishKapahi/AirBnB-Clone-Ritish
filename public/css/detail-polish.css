@@ -109,9 +109,10 @@ body.nivasya-app .listing-detail-page .btns-edit {
 }
 
 body.nivasya-app .listing-detail-page .review-main {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-    grid-auto-rows: 1fr;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: minmax(17rem, auto);
+    align-items: stretch;
     gap: 1rem;
     margin: 0 !important;
 }
@@ -119,9 +120,11 @@ body.nivasya-app .listing-detail-page .review-main {
 body.nivasya-app .listing-detail-page .review-lg {
     display: flex;
     flex-direction: column;
-    width: auto;
+    width: 100% !important;
+    max-width: none;
     min-width: 0;
-    height: 100%;
+    height: 100% !important;
+    align-self: stretch;
     margin: 0 !important;
     border-color: var(--detail-line) !important;
     border-radius: 1rem !important;
@@ -173,6 +176,10 @@ body.nivasya-app .listing-detail-page .map-zoom-icon .icon:focus-visible {
 }
 
 @media (max-width: 900px) {
+    body.nivasya-app .listing-detail-page .review-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     body.nivasya-app .listing-detail-page .show-card {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -184,6 +191,10 @@ body.nivasya-app .listing-detail-page .map-zoom-icon .icon:focus-visible {
 }
 
 @media (max-width: 600px) {
+    body.nivasya-app .listing-detail-page .review-main {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
     body.nivasya-app .listing-detail-page {
         width: calc(100% - 1.25rem);
         margin-top: 1.25rem !important;

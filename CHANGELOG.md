@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Icon loading
+- Allowed the Font Awesome stylesheet host in the Content Security Policy so
+  search, favorites, category arrows, and other interface icons render again.
+
 ### Listing detail
 - Removed the project GitHub callout from the listing map.
 - Reworked the listing detail layout with a balanced photo and information

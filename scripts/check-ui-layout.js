@@ -24,7 +24,19 @@ app.set("views", path.join(root, "views"));
 app.use(express.static(path.join(root, "public")));
 const { ObjectId } = require("mongoose").Types;
 const user = { _id: new ObjectId("6aca5272f6fbbeb87d045cb4"), username: "demo", fName: "Demo", lName: "Host", email: "demo@example.test" };
-const listing = { _id: "6aca5272f6fbbeb87d045cb5", title: "Mountain View Cabin", description: "A quiet cabin with a view of the mountains.", location: "Manali", country: "India", price: 1800, category: ["Cabins"], image: { url: "/Icon/listing-img-pre.png" }, owner: user, reviews: [], geometry: { coordinates: [0, 0] }, amenities: [], accessibilityFeatures: [], hostLanguages: [] };
+const reviewComments = [
+    "Great location for our plans. The home had the essentials we needed and the host was easy to reach.",
+    "The host shared excellent local recommendations. We would happily consider this stay again. The trip was lovely.",
+    "A lovely base for exploring. Check-in was simple, communication was quick, and the space was comfortable.",
+    "A memorable few days with beautiful surroundings. The listing details matched what we found on arrival.",
+];
+const reviews = reviewComments.map((comment, index) => ({
+    _id: new ObjectId(`6aca5272f6fbbeb87d045cb${index}`),
+    rating: index + 2,
+    comment,
+    author: { _id: new ObjectId(`6aca5272f6fbbeb87d045cc${index}`), username: `reviewer_${index}` },
+}));
+const listing = { _id: "6aca5272f6fbbeb87d045cb5", title: "Mountain View Cabin", description: "A quiet cabin with a view of the mountains.", location: "Manali", country: "India", price: 1800, category: ["Cabins"], image: { url: "/Icon/listing-img-pre.png" }, owner: user, reviews, geometry: { coordinates: [0, 0] }, amenities: [], accessibilityFeatures: [], hostLanguages: [] };
 const listings = Array.from({ length: 8 }, (_, i) => ({ ...listing, _id: (0x6aca5272f6fbbeb87d045cb5n + BigInt(i)).toString(16), title: `Mountain View Cabin ${i + 1}` }));
 const locals = { csrfToken: "fixture", currUser: user, user, isAdmin: true, success: [], error: [], showNavbarSearch: false, filters: {}, favoriteIds: [], mapToken: "", listing, allListing: listings, allReview: [], listings, search: "", pagination: { firstItem: 1, lastItem: 8, totalCount: 24, totalPages: 3, page: 1, pageNumbers: [1, 2, 3], basePath: "/listings", queryString: "" } };
 const pages = [
@@ -34,7 +46,9 @@ const pages = [
     ["login", "users/login", false], ["profile", "profiles/profile", false],
     ["account", "users/update", false], ["error", "listings/error", false]
 ];
-for (const [name, view, showNavbarSearch] of pages) {
+const pagesToCheck = process.env.UI_ONLY_DETAIL === "1" ? pages.filter(([name]) => name === "detail") : pages;
+const widthsToCheck = process.env.UI_ONLY_DETAIL === "1" ? [375, 768, 1280, 1920] : [375, 768, 1280, 1920];
+for (const [name, view, showNavbarSearch] of pagesToCheck) {
     app.get(`/check/${name}`, (req, res) => res.render(view, { ...locals, showNavbarSearch, message: "Example error" }));
 }
 
@@ -80,9 +94,9 @@ async function main() {
         // Third-party maps, fonts and analytics are unnecessary for layout checks.
         await send("Network.setBlockedURLs", { urls: ["*://api.mapbox.com/*", "*://fonts.googleapis.com/*", "*://fonts.gstatic.com/*"] });
         let failures = 0;
-        for (const width of [375, 768, 1280, 1920]) {
+        for (const width of widthsToCheck) {
             await send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: false });
-            for (const [name] of pages) {
+            for (const [name] of pagesToCheck) {
                 const response = await fetch(`http://127.0.0.1:${server.address().port}/check/${name}`);
                 if (!response.ok) { console.log(`${width} ${name}: HTTP ${response.status}`); failures++; continue; }
                 await send("Page.navigate", { url: `http://127.0.0.1:${server.address().port}/check/${name}` });
@@ -92,7 +106,8 @@ async function main() {
                     const evaluated = await send("Runtime.evaluate", { returnByValue: true, expression: `(() => {
                         if (document.readyState !== 'complete' || !location.pathname.endsWith('/${name}')) return null;
                         const box = selector => { const e = document.querySelector(selector); if (!e) return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), display: getComputedStyle(e).display }; };
-                        return { overflow: document.documentElement.scrollWidth > innerWidth + 2, header: box('#nav-main'), headerSpace: box('.nav-box'), rail: box('.category-rail'), grid: box('.listing-grid'), card: box('.listing-grid .card-img'), pagination: box('.listing-pagination .listing-page-control'), detail: box('.show-card'), detailBody: box('.show-card .card-body'), detailPadding: document.querySelector('.show-card .card-body') ? parseFloat(getComputedStyle(document.querySelector('.show-card .card-body')).paddingTop) : null, admin: box('.admin-table'), action: box('td.admin-actions'), bootstrap: !!getComputedStyle(document.documentElement).getPropertyValue('--bs-body-font-family') };
+                        const reviewCards = [...document.querySelectorAll('.review-main .review-lg')].map(e => { const r = e.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) }; });
+                        return { overflow: document.documentElement.scrollWidth > innerWidth + 2, header: box('#nav-main'), headerSpace: box('.nav-box'), rail: box('.category-rail'), grid: box('.listing-grid'), card: box('.listing-grid .card-img'), pagination: box('.listing-pagination .listing-page-control'), detail: box('.show-card'), detailBody: box('.show-card .card-body'), detailPadding: document.querySelector('.show-card .card-body') ? parseFloat(getComputedStyle(document.querySelector('.show-card .card-body')).paddingTop) : null, reviewDisplay: getComputedStyle(document.querySelector('.review-main')).display, reviewCards, admin: box('.admin-table'), action: box('td.admin-actions'), bootstrap: !!getComputedStyle(document.documentElement).getPropertyValue('--bs-body-font-family') };
                     })()` });
                     result = evaluated.result?.value;
                     if (result) break;
@@ -101,7 +116,7 @@ async function main() {
                 const bad = result.overflow || !result.bootstrap ||
                     (result.header?.h > result.headerSpace?.h + 2) ||
                     (name === "browse" && (!result.grid || !result.card || !result.pagination || result.card.w <= 0 || Math.abs(result.card.w / result.card.h - 20 / 19) > .03)) ||
-                    (name === "detail" && (!result.detail || result.detailPadding < 12)) ||
+                    (name === "detail" && (!result.detail || result.detailPadding < 12 || result.reviewDisplay !== "flex" || result.reviewCards.length !== 4 || result.reviewCards.some(card => card.w <= 0) || [...new Set(result.reviewCards.map(card => card.y))].some(y => { const row = result.reviewCards.filter(card => card.y === y); return row.length > 1 && new Set(row.map(card => card.h)).size !== 1; }))) ||
                     (name === "admin" && (!result.action || (width >= 768 && result.action.display !== "table-cell")));
                 if (bad) failures++;
                 if (name === "browse") {

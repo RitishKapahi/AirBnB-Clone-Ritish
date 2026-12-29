@@ -3,8 +3,9 @@
 ## Unreleased
 
 ### Listing detail polish
-- Equalized review card heights and replaced map zoom icons with reliable,
-  accessible plus and minus buttons.
+- Replaced the review grid sizing attempt with row-stretching flex layout and
+  cleared the legacy max-height cap that was keeping cards uneven.
+- Replaced map zoom icons with reliable, accessible plus and minus buttons.
 
 ### Icon loading
 - Allowed the Font Awesome stylesheet host in the Content Security Policy so

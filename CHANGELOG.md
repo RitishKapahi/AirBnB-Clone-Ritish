@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Listing detail polish
+- Equalized review card heights and replaced map zoom icons with reliable,
+  accessible plus and minus buttons.
+
 ### Icon loading
 - Allowed the Font Awesome stylesheet host in the Content Security Policy so
   search, favorites, category arrows, and other interface icons render again.

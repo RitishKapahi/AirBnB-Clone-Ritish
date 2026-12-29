@@ -19,6 +19,7 @@
 <% layout("/layouts/boilerplate") %>
 
 <link rel="stylesheet" href="/css/show.css">
+<link rel="stylesheet" href="/css/detail-polish.css">
 <link rel="stylesheet" href="/css/delete-confirm.css">
 <link rel="stylesheet" href="/css/button-style.css">
 
@@ -50,7 +51,7 @@
     // const listing = <%#- JSON.stringify(listing) %>;
 </script>
 
-<div class="row mt-3 show-main">
+<div class="row mt-3 show-main listing-detail-page">
 
     <div class="show-body">
 
@@ -82,6 +83,7 @@
                     src="<%= listing.image.url %>"
                     class="card-img-top show-img"
                     alt="<%= listing.title %>"
+                    fetchpriority="high"
                 >
 
             </div>
@@ -509,18 +511,6 @@
                     >
                         <i class="fa-solid fa-magnifying-glass-minus"></i>
                     </div>
-
-                </div>
-
-                <div class="ritish">
-
-                    <a
-                        href="https://github.com/RitishKapahi"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        Project GitHub
-                    </a>
 
                 </div>
 

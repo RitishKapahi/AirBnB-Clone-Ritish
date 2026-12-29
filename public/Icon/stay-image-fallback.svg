@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Stay photo unavailable</title>
+  <desc id="desc">A quiet landscape illustration with a welcoming house.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e9e2f2"/><stop offset="1" stop-color="#f8f1e9"/></linearGradient>
+    <linearGradient id="hill" x2="1" y2="1"><stop stop-color="#c9b6dc"/><stop offset="1" stop-color="#a9c3b4"/></linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v760H0z"/>
+  <circle cx="960" cy="165" r="68" fill="#f5d5a6" opacity=".8"/>
+  <path d="M0 492c175-118 306-123 476-18 152 94 268 72 417-31 119-82 207-92 307-27v344H0z" fill="url(#hill)"/>
+  <path d="M0 590c156-59 285-41 416 25 175 88 334 46 497-19 116-46 201-44 287-12v176H0z" fill="#d7c9df" opacity=".8"/>
+  <g transform="translate(420 300)">
+    <path d="m0 170 180-145 180 145v215H0z" fill="#fffaf4"/>
+    <path d="M-28 178 180 10l208 168" fill="none" stroke="#7657a5" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M148 385V252a32 32 0 0 1 64 0v133" fill="#e8d8ef"/>
+    <rect x="42" y="210" width="70" height="70" rx="8" fill="#c4d8d1"/>
+    <rect x="248" y="210" width="70" height="70" rx="8" fill="#c4d8d1"/>
+    <path d="M48 242h58m-29-27v55m177-28h58m-29-27v55" stroke="#fffaf4" stroke-width="7"/>
+  </g>
+  <text x="600" y="690" text-anchor="middle" fill="#5e526d" font-family="Arial, sans-serif" font-size="24" letter-spacing="1">A PLACE TO SETTLE IN</text>
+</svg>

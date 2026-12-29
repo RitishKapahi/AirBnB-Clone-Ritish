@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Listing detail
+- Removed the project GitHub callout from the listing map.
+- Reworked the listing detail layout with a balanced photo and information
+  panel, clearer review spacing, responsive map controls, and a local artwork
+  fallback when a listing photo host fails.
+
 ### Live compatibility
 - Updated the Content Security Policy to allow seeded Unsplash listing photos
   and the existing inline filter and image-preview event handlers.

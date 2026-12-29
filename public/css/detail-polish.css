@@ -1,0 +1,189 @@
+body.nivasya-app .listing-detail-page {
+    --detail-ink: #201b2c;
+    --detail-muted: #6b6276;
+    --detail-line: #e8e2ec;
+    display: block;
+    width: min(calc(100% - 3rem), 76rem);
+    margin: clamp(1.5rem, 4vw, 3.25rem) auto 5rem !important;
+    color: var(--detail-ink);
+}
+
+body.nivasya-app .listing-detail-page .show-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    width: 100%;
+    margin: 0;
+}
+
+body.nivasya-app .listing-detail-page .show-body > .col-8 {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body.nivasya-app .listing-detail-page .show-body > .col-8:first-child h3 {
+    margin: 0 0 .6rem !important;
+    max-width: 56rem;
+    color: var(--detail-ink);
+    font-size: clamp(1.65rem, 3.5vw, 2.65rem);
+    line-height: 1.12;
+    letter-spacing: -.045em;
+}
+
+body.nivasya-app .listing-detail-page .show-listing-meta {
+    align-items: center;
+    gap: .55rem 1rem;
+    margin: 0;
+    font-size: .92rem;
+}
+
+body.nivasya-app .listing-detail-page .show-listing-meta > span {
+    display: inline-flex;
+    align-items: center;
+    gap: .38rem;
+}
+
+body.nivasya-app .listing-detail-page .show-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(18rem, .85fr);
+    min-width: 0;
+    border: 1px solid var(--detail-line) !important;
+    border-radius: 1.4rem;
+    box-shadow: 0 14px 40px rgba(35, 26, 49, .08);
+}
+
+body.nivasya-app .listing-detail-page .show-card-img {
+    height: auto;
+    min-height: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #f0ecf4;
+}
+
+body.nivasya-app .listing-detail-page .show-card .show-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center;
+}
+
+body.nivasya-app .listing-detail-page .show-card .card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+    min-width: 0;
+    padding: clamp(1.35rem, 3vw, 2.25rem) !important;
+}
+
+body.nivasya-app .listing-detail-page .show-card .card-text {
+    margin: 0;
+    color: var(--detail-muted);
+    font-size: .96rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+body.nivasya-app .listing-detail-page .show-card .card-text b {
+    color: var(--detail-ink);
+    font-weight: 700;
+}
+
+body.nivasya-app .listing-detail-page .show-card .card-text:nth-child(2) {
+    padding: 1rem 0;
+    border-top: 1px solid var(--detail-line);
+    border-bottom: 1px solid var(--detail-line);
+}
+
+body.nivasya-app .listing-detail-page .btns {
+    width: 100%;
+    margin: 0;
+}
+
+body.nivasya-app .listing-detail-page .btns-edit {
+    justify-content: flex-start;
+}
+
+body.nivasya-app .listing-detail-page .review-main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+    margin: 0 !important;
+}
+
+body.nivasya-app .listing-detail-page .review-lg {
+    width: auto;
+    min-width: 0;
+    margin: 0 !important;
+    border-color: var(--detail-line) !important;
+    border-radius: 1rem !important;
+    box-shadow: 0 5px 18px rgba(35, 26, 49, .045);
+}
+
+body.nivasya-app .listing-detail-page .review-card {
+    padding: 1.15rem !important;
+}
+
+body.nivasya-app .listing-detail-page .mapImg {
+    width: 100%;
+    margin: .75rem 0 0;
+}
+
+body.nivasya-app .listing-detail-page .listing-map {
+    min-height: 24rem;
+    border: 1px solid var(--detail-line);
+    border-radius: 1.25rem;
+    background: #efedf2;
+}
+
+body.nivasya-app .listing-detail-page .map-zoom-icon .icon {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--detail-line);
+    border-radius: .8rem;
+    background: white;
+    color: var(--detail-ink);
+    cursor: pointer;
+}
+
+body.nivasya-app .listing-detail-page .map-zoom-icon .icon:focus-visible {
+    outline: 3px solid rgba(98, 69, 160, .35);
+    outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+    body.nivasya-app .listing-detail-page .show-card {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.nivasya-app .listing-detail-page .show-card-img,
+    body.nivasya-app .listing-detail-page .show-card .show-img {
+        aspect-ratio: 16 / 10;
+    }
+}
+
+@media (max-width: 600px) {
+    body.nivasya-app .listing-detail-page {
+        width: calc(100% - 1.25rem);
+        margin-top: 1.25rem !important;
+    }
+
+    body.nivasya-app .listing-detail-page .show-card {
+        border-radius: 1rem;
+    }
+
+    body.nivasya-app .listing-detail-page .show-card-img,
+    body.nivasya-app .listing-detail-page .show-card .show-img {
+        aspect-ratio: 4 / 3;
+    }
+
+    body.nivasya-app .listing-detail-page .listing-map {
+        min-height: 18rem;
+    }
+}

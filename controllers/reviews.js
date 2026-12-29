@@ -25,15 +25,26 @@ module.exports.createReview = async (req, res) => {
         return res.redirect("/listings");
     }
 
-    const newReview = new Review(req.body.review);
+    const newReview = new Review({
+        comment: req.body.review.comment,
+        rating: req.body.review.rating,
+        author: req.user._id,
+        listing: listing._id,
+    });
 
-    newReview.author = req.user._id;
-    newReview.listing = listing._id;
-
-    listing.reviews.push(newReview._id);
-
-    await newReview.save();
-    await listing.save();
+    const dbSession = await mongoose.startSession();
+    try {
+        await dbSession.withTransaction(async () => {
+            await newReview.save({ session: dbSession });
+            await Listing.updateOne(
+                { _id: listing._id },
+                { $addToSet: { reviews: newReview._id } },
+                { session: dbSession }
+            );
+        });
+    } finally {
+        await dbSession.endSession();
+    }
 
     req.flash("success", "New Review Created!");
     res.redirect(`/listings/${id}`);
@@ -67,10 +78,19 @@ module.exports.destroyReview = async (req, res) => {
         return res.redirect(`/listings/${id}`);
     }
 
-    listing.reviews.pull(review._id);
-
-    await listing.save();
-    await review.deleteOne();
+    const dbSession = await mongoose.startSession();
+    try {
+        await dbSession.withTransaction(async () => {
+            await Listing.updateOne(
+                { _id: listing._id },
+                { $pull: { reviews: review._id } },
+                { session: dbSession }
+            );
+            await Review.deleteOne({ _id: review._id }, { session: dbSession });
+        });
+    } finally {
+        await dbSession.endSession();
+    }
 
     req.flash("success", "Review Deleted!");
     res.redirect(`/listings/${id}`);

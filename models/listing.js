@@ -180,6 +180,9 @@ const listingSchema = new Schema(
     { timestamps: true }
 );
 
+listingSchema.index({ createdAt: -1, _id: -1 });
+listingSchema.index({ owner: 1, createdAt: -1 });
+
 listingSchema.post("findOneAndDelete", async (listing) => {
     if (!listing) return;
 
@@ -204,9 +207,11 @@ listingSchema.pre(
     "deleteMany",
     { document: false, query: true },
     async function () {
+        const session = this.getOptions().session;
         const listings = await this.model
             .find(this.getFilter())
-            .select("reviews");
+            .select("reviews")
+            .session(session || null);
 
         const reviewIds = listings.flatMap(
             (listing) => listing.reviews
@@ -214,9 +219,10 @@ listingSchema.pre(
 
         if (!reviewIds.length) return;
 
-        await Review.deleteMany({
-            _id: { $in: reviewIds },
-        });
+        await Review.deleteMany(
+            { _id: { $in: reviewIds } },
+            session ? { session } : {}
+        );
     }
 );
 

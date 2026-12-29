@@ -33,6 +33,8 @@ if (process.env.NODE_ENV !== "production") {
 
 const express = require("express");
 const app = express();
+const helmet = require("helmet");
+const { randomUUID } = require("crypto");
 const mongoose = require("mongoose");
 const path = require("path");
 const methodOverride = require("method-override"); // lets HTML forms send PUT/DELETE via ?_method=
@@ -79,7 +81,10 @@ const DB_URL =
   process.env.ATLASDB_URL ||
   "mongodb://127.0.0.1:27017/RitishMajorProject";
 
-const SESSION_SECRET = process.env.SECRET || "fallbacksecret";
+const SESSION_SECRET = process.env.SECRET;
+if (!SESSION_SECRET && process.env.NODE_ENV !== "test") {
+  throw new Error("SECRET must be set before starting the application.");
+}
 
 let dbConnectionPromise;
 
@@ -115,18 +120,32 @@ const PORT = process.env.PORT || 8080;
 // starts it directly with `node app.js`. Only bind a local port when this file
 // is the application entry point; exporting the Express app lets Vercel route
 // requests through the same middleware and routers.
-if (require.main === module) {
-  app.listen(PORT, () => {
-    console.log(`server is listening to port ${PORT}`);
-  });
-}
-
 if (isProduction) {
   app.set("trust proxy", 1);
 }
 
 // --- Express core config ----------------------------------------------------
 app.disable("x-powered-by");
+app.use((req, res, next) => {
+  req.requestId = req.get("x-request-id")?.slice(0, 100) || randomUUID();
+  res.setHeader("X-Request-ID", req.requestId);
+  next();
+});
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'", "'unsafe-inline'", "https://api.mapbox.com", "https://cdn.jsdelivr.net"],
+      styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://api.mapbox.com", "https://cdn.jsdelivr.net"],
+      imgSrc: ["'self'", "data:", "blob:", "https://res.cloudinary.com", "https://*.tiles.mapbox.com", "https://api.mapbox.com"],
+      fontSrc: ["'self'", "data:", "https://fonts.gstatic.com", "https://cdnjs.cloudflare.com"],
+      connectSrc: ["'self'", "https://api.mapbox.com", "https://events.mapbox.com", "https://*.tiles.mapbox.com"],
+      frameAncestors: ["'self'"],
+      objectSrc: ["'none'"],
+      upgradeInsecureRequests: isProduction ? [] : null,
+    },
+  },
+}));
 app.use((req, res, next) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("X-Frame-Options", "SAMEORIGIN");
@@ -141,18 +160,17 @@ app.use((req, res, next) => {
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 app.use(express.urlencoded({ extended: true, limit: "100kb" })); // parses HTML form submissions into req.body
+app.use(express.json({ limit: "100kb" }));
 app.use(methodOverride("_method")); // reads ?_method=PUT/DELETE from form actions
 app.engine("ejs", ejsMate); // enables <% layout('...') %> in views
 app.use(express.static(path.join(__dirname, "/public/"))); // serves CSS/JS/images from /public
 
-app.get("/health", (req, res) => {
-  const isDatabaseReady = mongoose.connection.readyState === 1;
-
-  res.status(isDatabaseReady ? 200 : 503).json({
-    status: isDatabaseReady ? "ok" : "unavailable",
-    database: isDatabaseReady ? "connected" : "disconnected",
-  });
+app.get("/healthz", (_req, res) => res.status(200).json({ status: "ok" }));
+app.get("/readyz", (_req, res) => {
+  const ready = mongoose.connection.readyState === 1;
+  res.status(ready ? 200 : 503).json({ status: ready ? "ready" : "unavailable" });
 });
+app.get("/health", (_req, res) => res.redirect(308, "/readyz"));
 
 // Vercel can receive the first request before the startup connection finishes.
 // Wait for the shared connection promise so cold starts do not race MongoDB.
@@ -212,6 +230,7 @@ passport.serializeUser(User.serializeUser());
 passport.deserializeUser(User.deserializeUser());
 app.use(csrfProtection);
 
+
 // --- Global "locals" middleware ---------------------------------------------
 // Runs on every request. Makes flash messages and the logged-in user
 // available to every EJS view automatically, without each controller having
@@ -248,8 +267,23 @@ app.all("*", (req, res, next) => {
 // Any `next(err)` call anywhere in the app (including errors thrown inside
 // async route handlers and caught by wrapAsync) ends up here.
 app.use((err, req, res, next) => {
-  let { statusCode = 500, message = "Something went wrong!" } = err;
-  res.status(statusCode).render("listings/error.ejs", { message });
+  const statusCode = Number(err.statusCode || err.status) || 500;
+  if (statusCode >= 500) {
+    console.error(JSON.stringify({ level: "error", requestId: req.requestId, message: err.message, name: err.name }));
+  }
+  const message = statusCode < 500 ? err.message : "Something went wrong. Please try again.";
+  res.status(statusCode).render("listings/error.ejs", { message, requestId: req.requestId });
 });
+
+let httpServer;
+const gracefulShutdown = () => {
+  if (httpServer) httpServer.close(() => mongoose.disconnect().finally(() => process.exit(0)));
+  else mongoose.disconnect().finally(() => process.exit(0));
+};
+if (require.main === module) {
+  httpServer = app.listen(PORT, () => console.log(`server is listening to port ${PORT}`));
+  process.once("SIGTERM", gracefulShutdown);
+  process.once("SIGINT", gracefulShutdown);
+}
 
 module.exports = app;

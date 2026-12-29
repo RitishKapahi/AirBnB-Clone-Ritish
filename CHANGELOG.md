@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+### Reliability and operations
+- Added process liveness and MongoDB readiness endpoints, request IDs, Helmet
+  security headers, and graceful local shutdown.
+- Added bounded admin listing pagination and capped profile activity queries.
+- Added listing and review query indexes.
+- Added MongoDB-backed shared authentication rate limiting and an index
+  provisioning command for production deployments.
+- Wrapped account database cleanup in a MongoDB transaction.
+- Added allowlisted query validation and page bounds for listing/admin views.
+- Added pagination and administrator query validation to the admin workspace.
+- Added authorization and query validation regression coverage in CI.
+- Made review create/delete updates transactional and restricted review field
+  assignment to validated fields.
+- Added authorization regression tests to the CI workflow.
+- Documented environment setup, deployment, backups, logs, and recovery.
+
 ### Interface
 - Introduced shared Nivasya theme and responsive layout styles across the marketplace.
 - Refined listing cards, detail pages, category controls, footer and pagination presentation.

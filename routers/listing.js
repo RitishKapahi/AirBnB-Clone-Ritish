@@ -14,6 +14,8 @@ const {
     handleUploadError,
     cleanupUploadedFile,
     verifyCsrfToken,
+    validateListingQuery,
+    validateObjectIdParam,
 } = require("../middleware.js");
 
 const listingController = require("../controllers/listings.js");
@@ -30,6 +32,7 @@ router.get(
 
 router.get(
     "/search",
+    validateListingQuery,
     wrapAsync(listingController.search)
 );
 
@@ -50,6 +53,7 @@ router.delete(
 router
     .route("/")
     .get(
+        validateListingQuery,
         wrapAsync(listingController.index)
     )
     .post(
@@ -72,10 +76,12 @@ router.get(
 router
     .route("/:id")
     .get(
+        validateObjectIdParam("id"),
         wrapAsync(listingController.showListing)
     )
     .put(
         isLoggedIn,
+        validateObjectIdParam("id"),
         isOwner,
         upload.single("listing[image]"),
         cleanupUploadedFile,
@@ -87,6 +93,7 @@ router
     )
     .delete(
         isLoggedIn,
+        validateObjectIdParam("id"),
         isOwner,
         verifyCsrfToken,
         wrapAsync(listingController.destroyListing)
@@ -95,6 +102,7 @@ router
 router.get(
     "/:id/edit",
     isLoggedIn,
+    validateObjectIdParam("id"),
     isOwner,
     wrapAsync(listingController.renderEditForm)
 );

@@ -288,25 +288,32 @@ module.exports.deleteAccount = async (req, res, next) => {
             (listing) => listing._id
         );
 
-        await User.updateMany(
-            { favorites: { $in: listingIds } },
-            { $pull: { favorites: { $in: listingIds } } }
-        );
-
-        await Listing.deleteMany({
-            owner: id,
-        });
-
-        await Review.deleteMany({
-            $or: [
-                { author: id },
-                {
-                    _id: {
-                        $in: listingReviewIds,
+        const dbSession = await mongoose.startSession();
+        try {
+            await dbSession.withTransaction(async () => {
+                await User.updateMany(
+                    { favorites: { $in: listingIds } },
+                    { $pull: { favorites: { $in: listingIds } } },
+                    { session: dbSession }
+                );
+                await Listing.deleteMany(
+                    { owner: id },
+                    { session: dbSession }
+                );
+                await Review.deleteMany(
+                    {
+                        $or: [
+                            { author: id },
+                            { _id: { $in: listingReviewIds } },
+                        ],
                     },
-                },
-            ],
-        });
+                    { session: dbSession }
+                );
+                await User.deleteOne({ _id: id }, { session: dbSession });
+            });
+        } finally {
+            await dbSession.endSession();
+        }
 
         for (const filename of listingImageFilenames) {
             try {
@@ -331,8 +338,6 @@ module.exports.deleteAccount = async (req, res, next) => {
                 );
             }
         }
-
-        await User.findByIdAndDelete(id);
 
         req.logout((err) => {
             if (err) {

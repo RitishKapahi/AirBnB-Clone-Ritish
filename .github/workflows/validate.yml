@@ -25,3 +25,6 @@ jobs:
 
       - name: Run project validation
         run: npm test
+
+      - name: Run authorization regression tests
+        run: npm run test:authorization

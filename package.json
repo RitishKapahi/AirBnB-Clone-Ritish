@@ -8,6 +8,8 @@
   "scripts": {
     "start": "node app.js",
     "test": "node scripts/validate-project.js",
+    "test:authorization": "node --test scripts/authorization.test.js",
+    "indexes:ensure": "node scripts/ensure-indexes.js",
     "seed:community": "node scripts/seed-demo-community.js"
   },
   "keywords": [
@@ -29,7 +31,9 @@
     "ejs": "^3.1.10",
     "ejs-mate": "^4.0.0",
     "express": "^4.19.2",
+    "express-rate-limit": "^8.7.6",
     "express-session": "^1.18.0",
+    "helmet": "^9.0.0",
     "joi": "^17.13.3",
     "method-override": "^3.0.0",
     "mongoose": "^8.6.1",

@@ -12,12 +12,16 @@ module.exports.profile = async (req, res) => {
 
     const [allListing, allReview] = await Promise.all([
         Listing.find({ owner: userId })
-            .populate("owner")
-            .sort({ _id: -1 }),
+            .select("title location country image price propertyType createdAt")
+            .sort({ createdAt: -1, _id: -1 })
+            .limit(100)
+            .lean(),
 
         Review.find({ author: userId })
-            .populate("listing")
-            .sort({ _id: -1 }),
+            .populate("listing", "title image location country")
+            .sort({ createdAt: -1, _id: -1 })
+            .limit(100)
+            .lean(),
     ]);
 
     res.render("profiles/profile.ejs", {

@@ -56,6 +56,9 @@ const reviewSchema = new Schema(
     }
 );
 
+reviewSchema.index({ author: 1, createdAt: -1 });
+reviewSchema.index({ listing: 1, createdAt: -1 });
+
 const Review = mongoose.model("Review", reviewSchema);
 
 module.exports = Review;

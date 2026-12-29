@@ -228,6 +228,53 @@ A full explanation of every folder and file, plus how they interconnect, is in [
 
 ## Documentation
 
+## Operations
+
+### Environment setup
+
+Copy `.env.example` to `.env` for local development. Set `ATLASDB_URL`,
+`SECRET`, Cloudinary credentials, and `MAP_TOKEN` as required by the feature
+you are running. Use a unique randomly generated `SECRET` in every deployment.
+Never commit `.env`. In Vercel, configure the same variables in Project
+Settings for Preview and Production as needed. `/healthz` checks that the
+process responds, while `/readyz` reports whether MongoDB is connected.
+
+### Deployments
+
+Use Node.js 24 and install from the lockfile with `npm ci`. CI runs
+`npm test` and `npm run test:authorization`. Deploy from the protected
+`main` branch after both checks pass. Keep production credentials in the
+hosting provider's secret settings.
+
+### Backups
+
+Enable and periodically verify automated MongoDB Atlas backups for the
+production cluster. Restrict backup access to maintainers. Record retention
+and recovery point objectives for the project, and avoid using demo seed
+scripts against production data.
+
+After deploying a release that adds indexes, run `npm run indexes:ensure`
+once with the intended `ATLASDB_URL`. This creates declared model indexes
+without dropping existing indexes. Multi-document review and account cleanup
+uses MongoDB transactions and therefore requires a replica set, as provided by
+MongoDB Atlas.
+
+### Logs and monitoring
+
+Application errors include a request ID in server logs and the response
+header. Use the hosting provider's logs to correlate reports. Monitor
+`/readyz` and MongoDB Atlas alerts. Do not log passwords, session contents,
+database URLs, or upload credentials.
+
+### Recovery
+
+For an outage, inspect deployment logs and MongoDB Atlas connectivity first.
+Roll back to the previous known-good deployment if a release is responsible.
+For data loss, restore the Atlas backup to a separate cluster, verify the
+restored data, then switch the application connection string through the
+hosting provider's environment settings. Rotate credentials if exposure is
+suspected.
+
 This project ships with four documentation files:
 
 | File | Contents |

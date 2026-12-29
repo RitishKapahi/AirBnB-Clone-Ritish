@@ -1,6 +1,7 @@
 "use strict";
 
 const mongoose = require("mongoose");
+const Joi = require("joi");
 
 const Listing = require("./models/listing.js");
 const Review = require("./models/review.js");
@@ -9,6 +10,44 @@ const ExpressError = require("./utils/ExpressError.js");
 const { verifyCsrfToken } = require("./utils/csrf.js");
 
 const { listingSchema, reviewSchema, userSchema } = require("./schema.js");
+
+const listingQuerySchema = Joi.object({
+    page: Joi.number().integer().min(1).max(100000),
+    q: Joi.string().trim().max(100),
+    search: Joi.string().trim().max(100),
+    term: Joi.string().trim().max(100),
+    query: Joi.string().trim().max(100),
+    category: Joi.alternatives().try(Joi.string().max(50), Joi.array().items(Joi.string().max(50)).max(10)),
+    placeType: Joi.alternatives().try(Joi.string().valid("Room", "Entire home"), Joi.array().items(Joi.string().valid("Room", "Entire home")).max(2)),
+    propertyType: Joi.alternatives().try(Joi.string().valid("House", "Flat", "Guest house", "Hotel"), Joi.array().items(Joi.string().valid("House", "Flat", "Guest house", "Hotel")).max(4)),
+    minimumPrice: Joi.number().min(0).max(10000000),
+    minPrice: Joi.number().min(0).max(10000000),
+    maximumPrice: Joi.number().min(0).max(10000000),
+    maxPrice: Joi.number().min(0).max(10000000),
+    bedrooms: Joi.number().integer().min(0).max(50),
+    rooms: Joi.number().integer().min(0).max(50),
+    beds: Joi.number().integer().min(0).max(50),
+    bathrooms: Joi.number().min(0).max(50),
+    amenities: Joi.alternatives().try(Joi.string().max(40), Joi.array().items(Joi.string().max(40)).max(10)),
+    accessibilityFeatures: Joi.alternatives().try(Joi.string().max(40), Joi.array().items(Joi.string().max(40)).max(10)),
+    hostLanguages: Joi.alternatives().try(Joi.string().max(40), Joi.array().items(Joi.string().max(40)).max(10)),
+    instantBook: Joi.alternatives().try(Joi.boolean(), Joi.string().valid("true", "false", "on", "1", "0")),
+    selfCheckIn: Joi.alternatives().try(Joi.boolean(), Joi.string().valid("true", "false", "on", "1", "0")),
+    allowsPets: Joi.alternatives().try(Joi.boolean(), Joi.string().valid("true", "false", "on", "1", "0")),
+}).pattern(/^(wifi|kitchen|washing-machine|dryer|air-conditioning|heating|step-free-entrance|wide-entrance|accessible-parking|step-free-path|english|french|german|japanese)$/, Joi.alternatives().try(Joi.boolean(), Joi.string().valid("true", "false", "on", "1", "0"))).unknown(false);
+
+module.exports.validateListingQuery = (req, res, next) => {
+    const { error } = listingQuerySchema.validate(req.query);
+    if (error) return next(new ExpressError(400, "Invalid listing search or filter parameters."));
+    next();
+};
+
+module.exports.validateObjectIdParam = (parameter = "id") => (req, res, next) => {
+    if (!mongoose.isValidObjectId(req.params[parameter])) {
+        return next(new ExpressError(400, "Invalid resource identifier."));
+    }
+    next();
+};
 
 module.exports.verifyCsrfToken = verifyCsrfToken;
 
